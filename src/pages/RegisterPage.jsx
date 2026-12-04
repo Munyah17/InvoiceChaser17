@@ -208,6 +208,17 @@ export default function RegisterPage() {
               Go to Dashboard
             </Button>
           </Link>
+          <div className="mt-4">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-brand-700 transition-colors"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+              </svg>
+              Back to Homepage
+            </Link>
+          </div>
         </div>
       </div>
     )
@@ -364,8 +375,14 @@ export default function RegisterPage() {
         </div>
 
         <div className="mt-8 text-center">
-          <Link to="/" className="text-slate-500 text-sm hover:text-brand-700 transition-colors">
-            ← Back to home
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-white border border-[#e6ebf2] rounded-[11px] text-sm font-semibold text-slate-700 hover:border-brand-400 hover:text-brand-700 shadow-[0_1px_4px_rgba(15,23,42,.05)] transition-all"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+              <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+            </svg>
+            Back to Homepage
           </Link>
         </div>
       </div>
