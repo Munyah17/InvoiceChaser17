@@ -102,7 +102,7 @@ export default function SettingsPage() {
   return (
     <div className="animate-fade-in">
       {toast && (
-        <div className={`fixed top-4 right-4 px-4 py-3 rounded-lg text-xs font-medium z-50 animate-fade-in ${toast.type === 'error' ? 'bg-red-600 text-white' : 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950'}`}>
+        <div className={`fixed top-4 right-4 px-4 py-3 rounded-lg text-xs font-medium z-50 animate-fade-in ${toast.type === 'error' ? 'bg-red-600 text-white' : 'bg-gradient-to-r from-brand-700 to-brand-600 text-white'}`}>
           {toast.message}
         </div>
       )}
@@ -149,7 +149,7 @@ export default function SettingsPage() {
               </div>
             </div>
             <div className="flex justify-end mt-4">
-              <button onClick={handleSaveProfile} className="px-4 py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">Save Changes</button>
+              <button onClick={handleSaveProfile} className="px-4 py-2 bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">Save Changes</button>
             </div>
           </div>
 
@@ -173,7 +173,7 @@ export default function SettingsPage() {
                   <div className="text-xs font-medium text-neutral-900 dark:text-white">Email Notifications</div>
                   <div className="text-[10px] text-neutral-500">Receive reminders and updates via email</div>
                 </div>
-                <button onClick={() => setPrefs({...prefs, notifications: !prefs.notifications})} className={`w-9 h-5 rounded-full transition-colors relative ${prefs.notifications ? 'bg-neutral-900 dark:bg-white' : 'bg-neutral-300 dark:bg-neutral-700'}`}>
+                <button onClick={() => setPrefs({...prefs, notifications: !prefs.notifications})} className={`w-9 h-5 rounded-full transition-colors relative ${prefs.notifications ? 'bg-gradient-to-r from-brand-700 to-brand-600' : 'bg-neutral-300 dark:bg-neutral-700'}`}>
                   <span className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${prefs.notifications ? 'translate-x-4' : 'translate-x-0'}`} />
                 </button>
               </div>
@@ -182,13 +182,13 @@ export default function SettingsPage() {
                   <div className="text-xs font-medium text-neutral-900 dark:text-white">Newsletter</div>
                   <div className="text-[10px] text-neutral-500">Product tips and feature updates</div>
                 </div>
-                <button onClick={() => setPrefs({...prefs, newsletter: !prefs.newsletter})} className={`w-9 h-5 rounded-full transition-colors relative ${prefs.newsletter ? 'bg-neutral-900 dark:bg-white' : 'bg-neutral-300 dark:bg-neutral-700'}`}>
+                <button onClick={() => setPrefs({...prefs, newsletter: !prefs.newsletter})} className={`w-9 h-5 rounded-full transition-colors relative ${prefs.newsletter ? 'bg-gradient-to-r from-brand-700 to-brand-600' : 'bg-neutral-300 dark:bg-neutral-700'}`}>
                   <span className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${prefs.newsletter ? 'translate-x-4' : 'translate-x-0'}`} />
                 </button>
               </div>
             </div>
             <div className="flex justify-end mt-4">
-              <button onClick={handleSavePrefs} className="px-4 py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">Save Preferences</button>
+              <button onClick={handleSavePrefs} className="px-4 py-2 bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">Save Preferences</button>
             </div>
           </div>
 
@@ -217,7 +217,7 @@ export default function SettingsPage() {
                     <input type="password" className="w-full px-3 py-2 text-xs border border-neutral-200 dark:border-neutral-700 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-white outline-none" placeholder="New password" value={pwdData.new} onChange={e => setPwdData({...pwdData, new: e.target.value})} />
                     <input type="password" className="w-full px-3 py-2 text-xs border border-neutral-200 dark:border-neutral-700 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-white outline-none" placeholder="Confirm new password" value={pwdData.confirm} onChange={e => setPwdData({...pwdData, confirm: e.target.value})} />
                     <div className="flex gap-2">
-                      <button onClick={handleChangePassword} className="px-3 py-1.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">Update</button>
+                      <button onClick={handleChangePassword} className="px-3 py-1.5 bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">Update</button>
                       <button onClick={() => setShowPwdForm(false)} className="px-3 py-1.5 bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 rounded-lg text-xs font-medium hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors">Cancel</button>
                     </div>
                   </div>

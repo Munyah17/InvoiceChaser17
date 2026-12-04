@@ -198,12 +198,12 @@ export default function Sidebar({ isOpen, onClose }) {
     >
       {/* Logo + close button */}
       <div className="flex items-center gap-2.5 px-4 py-3.5 border-b border-neutral-800 flex-shrink-0">
-        <div className="w-6 h-6 bg-white rounded-md flex items-center justify-center flex-shrink-0">
-          <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-neutral-950">
+        <div className="w-6 h-6 rounded-md bg-gradient-to-br from-brand-600 to-brand-400 flex items-center justify-center flex-shrink-0 shadow-[0_4px_12px_rgba(29,91,240,.3)]">
+          <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-white">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
           </svg>
         </div>
-        <span className="font-semibold text-white text-xs tracking-tight flex-1 truncate">InvoiceChaser</span>
+        <span className="font-display font-bold text-white text-xs tracking-tight flex-1 truncate">Invoice<em className="not-italic text-brand-400">Chaser</em></span>
         <button
           onClick={onClose}
           className="lg:hidden text-neutral-500 hover:text-white transition-colors p-0.5"
@@ -222,8 +222,8 @@ export default function Sidebar({ isOpen, onClose }) {
           <div className="flex items-center gap-1.5 px-2.5 py-1.5 mb-1">
             <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
               userRole === 'super_admin'
-                ? 'bg-white text-neutral-950'
-                : 'bg-blue-500/20 text-blue-400'
+                ? 'bg-brand-600 text-white'
+                : 'bg-brand-500/20 text-brand-400'
             }`}>
               {userRole === 'super_admin' ? 'Super Admin' : 'Admin'}
             </span>

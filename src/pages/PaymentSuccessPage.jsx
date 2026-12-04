@@ -107,47 +107,47 @@ export default function PaymentSuccessPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white dark:bg-neutral-950 flex items-center justify-center">
+      <div className="min-h-screen bg-[#f8fafc] flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-neutral-950 dark:border-white border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-neutral-500 dark:text-neutral-400">Processing your payment...</p>
+          <div className="w-16 h-16 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-slate-500">Processing your payment...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-neutral-950 flex items-center justify-center py-12 px-4">
+    <div className="min-h-screen bg-[#f8fafc] flex items-center justify-center py-12 px-4">
       <div className="max-w-md w-full">
-        <div className="bg-neutral-100 dark:bg-neutral-900 rounded-2xl p-8 border border-neutral-200 dark:border-neutral-800 text-center">
-          <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg viewBox="0 0 24 24" className="w-10 h-10 text-green-600" fill="none" stroke="currentColor" strokeWidth="2">
+        <div className="bg-white rounded-[18px] p-8 border border-[#e6ebf2] shadow-[0_6px_20px_rgba(15,23,42,.08)] text-center">
+          <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg viewBox="0 0 24 24" className="w-10 h-10 text-emerald-600" fill="none" stroke="currentColor" strokeWidth="2">
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </div>
 
-          <h1 className="font-display font-bold text-3xl text-neutral-950 dark:text-white tracking-tight mb-4">
+          <h1 className="font-display font-bold text-3xl text-slate-900 tracking-tight mb-4">
             Payment Successful!
           </h1>
 
-          <p className="text-neutral-500 dark:text-neutral-400 mb-8">
+          <p className="text-slate-500 mb-8">
             Your subscription has been activated. You now have full access to all features.
           </p>
 
           {sessionData && (
-            <div className="bg-neutral-200 dark:bg-neutral-800 rounded-xl p-4 mb-8 text-left">
+            <div className="bg-brand-50 border border-brand-100 rounded-[14px] p-4 mb-8 text-left">
               <div className="flex justify-between items-center mb-2">
-                <span className="text-neutral-500 dark:text-neutral-400">Plan:</span>
-                <span className="font-semibold text-neutral-950 dark:text-white capitalize">{sessionData.plan}</span>
+                <span className="text-slate-500">Plan:</span>
+                <span className="font-semibold text-slate-900 capitalize">{sessionData.plan}</span>
               </div>
               <div className="flex justify-between items-center mb-2">
-                <span className="text-neutral-500 dark:text-neutral-400">Status:</span>
-                <span className="font-semibold text-green-600 capitalize">{sessionData.status}</span>
+                <span className="text-slate-500">Status:</span>
+                <span className="font-semibold text-emerald-600 capitalize">{sessionData.status}</span>
               </div>
               {sessionData.amount && (
                 <div className="flex justify-between items-center">
-                  <span className="text-neutral-500 dark:text-neutral-400">Amount:</span>
-                  <span className="font-semibold text-neutral-950 dark:text-white">
+                  <span className="text-slate-500">Amount:</span>
+                  <span className="font-semibold text-slate-900">
                     ${(sessionData.amount / 100).toFixed(2)} {sessionData.currency?.toUpperCase()}
                   </span>
                 </div>

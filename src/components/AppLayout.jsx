@@ -35,7 +35,7 @@ export default function AppLayout() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-neutral-50 dark:bg-[#0a0a0f] overflow-x-clip">
+    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#0a0f1e] overflow-x-clip">
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Mobile backdrop — sits above content, below sidebar */}
@@ -63,8 +63,8 @@ export default function AppLayout() {
           </button>
 
           {/* Logo icon only — centred */}
-          <div className="w-6 h-6 bg-white rounded flex items-center justify-center flex-shrink-0">
-            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-neutral-950">
+          <div className="w-6 h-6 rounded bg-gradient-to-br from-brand-600 to-brand-400 flex items-center justify-center flex-shrink-0 shadow-[0_4px_12px_rgba(29,91,240,.3)]">
+            <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-white">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
             </svg>
           </div>

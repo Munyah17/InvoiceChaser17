@@ -256,7 +256,7 @@ export default function BOMPage() {
           <button onClick={handleExportCSV} className="px-3 py-1.5 text-xs font-medium bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">CSV</button>
           <button onClick={handleExportExcel} className="px-3 py-1.5 text-xs font-medium bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">Excel</button>
           <button onClick={handleExportPDF} className="px-3 py-1.5 text-xs font-medium bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-700 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors">PDF</button>
-          <button onClick={handleAddCustomItem} className="px-3 py-1.5 text-xs font-semibold bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 rounded-lg hover:opacity-90 transition-opacity">+ Add</button>
+          <button onClick={handleAddCustomItem} className="px-3 py-1.5 text-xs font-semibold bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg hover:opacity-90 transition-opacity">+ Add</button>
         </div>
       </div>
 
@@ -361,7 +361,7 @@ export default function BOMPage() {
               </select>
             )}
             <button onClick={handleSubmitCustom} disabled={!customForm.name.trim()}
-              className="px-3 py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 text-xs font-semibold rounded-lg hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap">
+              className="px-3 py-2 bg-gradient-to-r from-brand-700 to-brand-600 text-white text-xs font-semibold rounded-lg hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap">
               + Add
             </button>
           </div>
@@ -443,7 +443,7 @@ export default function BOMPage() {
 
       {/* Total */}
       {items.length > 0 && (
-        <div className="bg-neutral-900 dark:bg-white rounded-xl p-5 text-white dark:text-neutral-900">
+        <div className="bg-gradient-to-r from-brand-700 to-brand-600 rounded-xl p-5 text-white">
           <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 mb-3">Cost Summary</h3>
           <div className="border-t border-neutral-700 dark:border-neutral-200 pt-2 flex justify-between items-center">
             <span className="text-sm font-semibold">Grand Total</span>

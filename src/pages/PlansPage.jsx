@@ -89,7 +89,7 @@ export default function PlansPage() {
       <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-6">Manage your subscription and usage</p>
 
       {/* Current Plan */}
-      <div className="bg-neutral-900 dark:bg-white rounded-2xl p-5 mb-6 text-white dark:text-neutral-950">
+      <div className="bg-gradient-to-r from-brand-700 to-brand-600 rounded-2xl p-5 mb-6 text-white">
         <div className="text-[10px] font-medium uppercase tracking-wider opacity-60 mb-1">Current Plan</div>
         <div className="flex items-center justify-between">
           <div>
@@ -111,14 +111,14 @@ export default function PlansPage() {
           <div className="text-[10px] font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-2">BOQ Used</div>
           <div className="font-semibold text-xl text-neutral-900 dark:text-white">0 <span className="text-xs font-normal text-neutral-400">/ {currentPlan.limits.boqPerWeek === Infinity ? '∞' : currentPlan.limits.boqPerWeek}</span></div>
           <div className="w-full bg-neutral-100 dark:bg-neutral-800 rounded-full h-1.5 mt-2">
-            <div className="bg-neutral-900 dark:bg-white h-1.5 rounded-full" style={{ width: '0%' }} />
+            <div className="bg-gradient-to-r from-brand-700 to-brand-600 h-1.5 rounded-full" style={{ width: '0%' }} />
           </div>
         </div>
         <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-4">
           <div className="text-[10px] font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-2">Invoices</div>
           <div className="font-semibold text-xl text-neutral-900 dark:text-white">0 <span className="text-xs font-normal text-neutral-400">/ {currentPlan.limits.invoicesPerWeek ? `${currentPlan.limits.invoicesPerWeek}/week` : currentPlan.limits.invoicesPerMonth === Infinity ? '∞' : currentPlan.limits.invoicesPerMonth}</span></div>
           <div className="w-full bg-neutral-100 dark:bg-neutral-800 rounded-full h-1.5 mt-2">
-            <div className="bg-neutral-900 dark:bg-white h-1.5 rounded-full" style={{ width: '0%' }} />
+            <div className="bg-gradient-to-r from-brand-700 to-brand-600 h-1.5 rounded-full" style={{ width: '0%' }} />
           </div>
         </div>
       </div>
@@ -128,8 +128,8 @@ export default function PlansPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
         {/* Row 1: Professional (Popular) + Business */}
         {PLANS.filter(p => p.id === 'professional' || p.id === 'business').map((plan) => (
-          <div key={plan.id} className={`bg-white dark:bg-neutral-900 border ${plan.popular ? 'border-neutral-900 dark:border-white' : 'border-neutral-200 dark:border-neutral-800'} rounded-xl p-4`}>
-            {plan.popular && <span className="text-[9px] font-medium bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 px-2 py-0.5 rounded-full">Popular</span>}
+          <div key={plan.id} className={`bg-white dark:bg-neutral-900 border ${plan.popular ? 'border-brand-600' : 'border-neutral-200 dark:border-neutral-800'} rounded-xl p-4`}>
+            {plan.popular && <span className="text-[9px] font-medium bg-gradient-to-r from-brand-700 to-brand-600 text-white px-2 py-0.5 rounded-full">Popular</span>}
             <h3 className="font-semibold text-sm text-neutral-900 dark:text-white mt-2">{plan.name}</h3>
             <div className="flex items-baseline gap-1 mt-1 mb-3">
               <span className="font-semibold text-xl text-neutral-900 dark:text-white">${priceOf(plan.id, plan.price)}</span>
@@ -147,7 +147,7 @@ export default function PlansPage() {
               onClick={() => handleUpgrade(plan.id)}
               className={`w-full py-2 rounded-lg text-xs font-medium transition-opacity hover:opacity-90 ${
                 plan.popular
-                  ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950'
+                  ? 'bg-gradient-to-r from-brand-700 to-brand-600 text-white'
                   : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300'
               }`}
             >
@@ -211,10 +211,10 @@ export default function PlansPage() {
         </div>
 
         {/* Enterprise */}
-        <div className="bg-neutral-900 dark:bg-white rounded-xl p-6 text-white dark:text-neutral-950">
+        <div className="bg-gradient-to-r from-brand-700 to-brand-600 rounded-xl p-6 text-white">
           <div className="flex items-start justify-between">
             <div>
-              <span className="text-[9px] font-medium bg-white/20 dark:bg-neutral-950/10 text-white dark:text-neutral-950 px-2 py-0.5 rounded-full">For Businesses</span>
+              <span className="text-[9px] font-medium bg-white/20 dark:bg-neutral-950/10 text-white px-2 py-0.5 rounded-full">For Businesses</span>
               <h3 className="font-semibold text-sm mt-2">{ENTERPRISE.name}</h3>
               <p className="text-[11px] opacity-70 mt-1">Custom pricing tailored to your needs</p>
             </div>

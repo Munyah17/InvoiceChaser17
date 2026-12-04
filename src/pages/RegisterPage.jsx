@@ -187,21 +187,21 @@ export default function RegisterPage() {
   // Enterprise request submitted state
   if (submitted) {
     return (
-      <div className="min-h-screen bg-white dark:bg-neutral-950 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-[#f8fafc] flex items-center justify-center p-6">
         <div className="w-full max-w-md text-center">
-          <div className="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg viewBox="0 0 24 24" className="w-10 h-10 stroke-green-600 dark:stroke-green-400 fill-none stroke-2">
+          <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg viewBox="0 0 24 24" className="w-10 h-10 stroke-emerald-600 fill-none stroke-2">
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </div>
-          <h1 className="font-display font-bold text-2xl text-neutral-950 dark:text-white mb-3">
+          <h1 className="font-display font-bold text-2xl text-slate-900 mb-3">
             Request Submitted
           </h1>
-          <p className="text-neutral-500 dark:text-neutral-400 mb-2">
+          <p className="text-slate-500 mb-2">
             Thank you for your interest in our Enterprise plan.
           </p>
-          <p className="text-neutral-500 dark:text-neutral-400 mb-6">
-            Our team will review your request and contact you at <span className="text-neutral-950 dark:text-white font-medium">{email}</span> shortly.
+          <p className="text-slate-500 mb-6">
+            Our team will review your request and contact you at <span className="text-slate-900 font-medium">{email}</span> shortly.
           </p>
           <Link to="/app/dashboard">
             <Button variant="primary" className="font-semibold">
@@ -214,65 +214,65 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-neutral-950 py-12 px-4">
+    <div className="min-h-screen bg-[#f8fafc] py-12 px-4">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-neutral-950 dark:bg-white rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <svg viewBox="0 0 24 24" className="w-8 h-8 fill-white dark:fill-neutral-950">
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-400 flex items-center justify-center mx-auto mb-4 shadow-[0_8px_20px_rgba(29,91,240,.3)]">
+            <svg viewBox="0 0 24 24" className="w-8 h-8 fill-white">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
             </svg>
           </div>
-          <h1 className="font-display font-bold text-3xl text-neutral-950 dark:text-white mb-2">Create Account</h1>
-          <p className="text-neutral-500 dark:text-neutral-400">Select a plan and fill in your details to get started</p>
+          <h1 className="font-display font-bold text-3xl text-slate-900 mb-2">Create Account</h1>
+          <p className="text-slate-500">Select a plan and fill in your details to get started</p>
         </div>
 
         {/* Plan Selection */}
         <div className="mb-8">
-          <h2 className="text-sm font-semibold text-neutral-900 dark:text-white mb-4 text-center">Select a Plan</h2>
+          <h2 className="text-sm font-semibold text-slate-900 mb-4 text-center">Select a Plan</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
             {PLANS.map((plan) => (
               <button
                 key={plan.id}
                 onClick={() => handlePlanSelect(plan.id)}
-                className={`relative text-left p-4 rounded-xl border-2 transition-all ${
+                className={`relative text-left p-4 rounded-[14px] border-2 transition-all ${
                   selectedPlan === plan.id
-                    ? 'border-neutral-900 dark:border-white bg-neutral-100 dark:bg-neutral-800'
-                    : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 hover:border-neutral-300 dark:hover:border-neutral-700'
+                    ? 'border-brand-600 bg-brand-50 shadow-[0_6px_20px_rgba(29,91,240,.12)]'
+                    : 'border-[#e6ebf2] bg-white hover:border-brand-400'
                 }`}
               >
                 {plan.popular && (
-                  <span className="absolute -top-2 left-3 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                  <span className="absolute -top-2 left-3 bg-gradient-to-r from-brand-700 to-brand-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wide uppercase">
                     Popular
                   </span>
                 )}
                 <div className="flex items-center justify-between mb-1">
-                  <span className="font-semibold text-sm text-neutral-900 dark:text-white">{plan.name}</span>
+                  <span className="font-semibold text-sm text-slate-900">{plan.name}</span>
                   {selectedPlan === plan.id && (
-                    <svg viewBox="0 0 24 24" className="w-4 h-4 stroke-neutral-900 dark:stroke-white fill-none stroke-2">
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 stroke-brand-600 fill-none stroke-2">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
                   )}
                 </div>
                 <div className="mb-2">
                   {plan.price !== null ? (
-                    <span className="font-bold text-lg text-neutral-900 dark:text-white">
-                      ${plan.price}<span className="text-xs font-normal text-neutral-500">/{plan.period}</span>
+                    <span className="font-display font-bold text-lg text-slate-900">
+                      ${plan.price}<span className="text-xs font-normal text-slate-500">/{plan.period}</span>
                     </span>
                   ) : (
-                    <span className="font-bold text-lg text-neutral-900 dark:text-white">Custom</span>
+                    <span className="font-display font-bold text-lg text-slate-900">Custom</span>
                   )}
                 </div>
-                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">{plan.description}</p>
+                <p className="text-[11px] text-slate-500">{plan.description}</p>
               </button>
             ))}
           </div>
         </div>
 
         {/* Account Form */}
-        <div className="bg-neutral-100 dark:bg-neutral-900/50 backdrop-blur-sm border border-neutral-300 dark:border-neutral-700/50 rounded-3xl p-8 shadow-2xl max-w-md mx-auto">
+        <div className="bg-white border border-[#e6ebf2] rounded-[18px] p-8 shadow-[0_6px_20px_rgba(15,23,42,.08)] max-w-md mx-auto">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-neutral-600 dark:text-neutral-300 mb-2">
+              <label className="block text-sm font-medium text-slate-600 mb-2">
                 Full Name
               </label>
               <input
@@ -280,12 +280,12 @@ export default function RegisterPage() {
                 placeholder="John Doe"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full px-4 py-3 bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-300 dark:border-neutral-700/50 rounded-xl text-neutral-950 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-neutral-950 dark:focus:border-white focus:bg-white dark:focus:bg-neutral-900/70 transition-all"
+                className="w-full px-4 py-3 bg-white border border-[#e6ebf2] rounded-[10px] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
               />
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-neutral-600 dark:text-neutral-300 mb-2">
+              <label className="block text-sm font-medium text-slate-600 mb-2">
                 Company Name
               </label>
               <input
@@ -293,12 +293,12 @@ export default function RegisterPage() {
                 placeholder="Acme Inc"
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
-                className="w-full px-4 py-3 bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-300 dark:border-neutral-700/50 rounded-xl text-neutral-950 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-neutral-950 dark:focus:border-white focus:bg-white dark:focus:bg-neutral-900/70 transition-all"
+                className="w-full px-4 py-3 bg-white border border-[#e6ebf2] rounded-[10px] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-neutral-600 dark:text-neutral-300 mb-2">
+              <label className="block text-sm font-medium text-slate-600 mb-2">
                 Email Address
               </label>
               <input
@@ -306,12 +306,12 @@ export default function RegisterPage() {
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-300 dark:border-neutral-700/50 rounded-xl text-neutral-950 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-neutral-950 dark:focus:border-white focus:bg-white dark:focus:bg-neutral-900/70 transition-all"
+                className="w-full px-4 py-3 bg-white border border-[#e6ebf2] rounded-[10px] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-neutral-600 dark:text-neutral-300 mb-2">
+              <label className="block text-sm font-medium text-slate-600 mb-2">
                 Password
               </label>
               <input
@@ -319,20 +319,20 @@ export default function RegisterPage() {
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 bg-neutral-50 dark:bg-neutral-900/50 border border-neutral-300 dark:border-neutral-700/50 rounded-xl text-neutral-950 dark:text-white placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-neutral-950 dark:focus:border-white focus:bg-white dark:focus:bg-neutral-900/70 transition-all"
+                className="w-full px-4 py-3 bg-white border border-[#e6ebf2] rounded-[10px] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
               />
               <p className="text-xs text-neutral-500 mt-2">Must be at least 6 characters</p>
             </div>
 
             {error && (
-              <div className="p-4 bg-red-900/50 border border-red-700/50 rounded-xl text-sm text-red-400">
+              <div className="p-4 bg-red-50 border border-red-200 rounded-[10px] text-sm text-red-600">
                 {error}
               </div>
             )}
 
             <Button
               variant="primary"
-              className="w-full font-semibold text-lg py-4 bg-neutral-200 dark:bg-neutral-800 text-neutral-950 dark:text-white hover:bg-neutral-300 dark:hover:bg-neutral-700 border-neutral-300 dark:border-neutral-700"
+              className="w-full font-semibold text-lg py-4"
               disabled={loading}
             >
               {loading ? (
@@ -353,10 +353,10 @@ export default function RegisterPage() {
             </Button>
           </form>
 
-          <div className="mt-8 pt-8 border-t border-neutral-300 dark:border-neutral-700/50">
-            <p className="text-center text-neutral-500 dark:text-neutral-400">
+          <div className="mt-8 pt-8 border-t border-[#e6ebf2]">
+            <p className="text-center text-slate-500">
               Already have an account?{' '}
-              <Link to="/login" className="text-neutral-950 dark:text-white font-medium hover:underline">
+              <Link to="/login" className="text-brand-600 font-medium hover:text-brand-800 hover:underline">
                 Sign in here
               </Link>
             </p>
@@ -364,7 +364,7 @@ export default function RegisterPage() {
         </div>
 
         <div className="mt-8 text-center">
-          <Link to="/" className="text-neutral-500 dark:text-neutral-500 text-sm hover:text-neutral-700 dark:hover:text-neutral-300 transition-colors">
+          <Link to="/" className="text-slate-500 text-sm hover:text-brand-700 transition-colors">
             ← Back to home
           </Link>
         </div>

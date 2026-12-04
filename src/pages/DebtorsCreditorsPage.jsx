@@ -135,7 +135,7 @@ export default function DebtorsCreditorsPage() {
             onClick={() => setView(t.id)}
             className={`px-4 py-1.5 text-xs font-medium rounded-md transition-colors ${
               view === t.id
-                ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950'
+                ? 'bg-gradient-to-r from-brand-700 to-brand-600 text-white'
                 : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
             }`}
           >

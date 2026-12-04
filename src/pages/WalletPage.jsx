@@ -145,7 +145,7 @@ export default function WalletPage() {
     <div className="animate-fade-in">
       {toast && (
         <div className={`fixed top-4 right-4 px-4 py-3 rounded-lg text-xs font-medium z-50 shadow-lg max-w-xs
-          ${toast.type === 'error' ? 'bg-red-600 text-white' : 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950'}`}>
+          ${toast.type === 'error' ? 'bg-red-600 text-white' : 'bg-gradient-to-r from-brand-700 to-brand-600 text-white'}`}>
           {toast.message}
         </div>
       )}
@@ -157,7 +157,7 @@ export default function WalletPage() {
         </div>
         <Link
           to="/app/api-keys"
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 rounded-lg hover:opacity-90 transition-opacity"
+          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg hover:opacity-90 transition-opacity"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5">
             <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 11-7.778 7.778 5.5 5.5 0 017.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
@@ -171,7 +171,7 @@ export default function WalletPage() {
       ) : (
         <div className="space-y-4">
           {/* Balance hero card */}
-          <div className="bg-neutral-900 dark:bg-white rounded-2xl p-6 text-white dark:text-neutral-950">
+          <div className="bg-gradient-to-r from-brand-700 to-brand-600 rounded-2xl p-6 text-white">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <div className="text-xs font-medium opacity-60 uppercase tracking-wider mb-2">Available Balance</div>
@@ -201,7 +201,7 @@ export default function WalletPage() {
                 onClick={() => setActiveSection(tab.id)}
                 className={`px-3 py-2 text-xs font-medium -mb-px border-b-2 transition-colors
                   ${activeSection === tab.id
-                    ? 'border-neutral-900 dark:border-white text-neutral-900 dark:text-white'
+                    ? 'border-brand-600 text-neutral-900 dark:text-white'
                     : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:hover:text-white'}`}
               >
                 {tab.label}
@@ -302,7 +302,7 @@ export default function WalletPage() {
                       onClick={() => setTopupAmount(String(amt))}
                       className={`py-2 rounded-lg text-xs font-semibold border transition-colors
                         ${topupAmount === String(amt)
-                          ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 border-neutral-900 dark:border-white'
+                          ? 'bg-gradient-to-r from-brand-700 to-brand-600 text-white border-brand-600'
                           : 'bg-neutral-50 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border-neutral-200 dark:border-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-500'}`}
                     >
                       ${amt}
@@ -337,7 +337,7 @@ export default function WalletPage() {
                       onClick={() => setTopupTab(gw.id)}
                       className={`flex-1 text-left px-3 py-2.5 rounded-lg border text-xs transition-colors
                         ${topupTab === gw.id
-                          ? 'bg-neutral-900 dark:bg-white border-neutral-900 dark:border-white text-white dark:text-neutral-950'
+                          ? 'bg-gradient-to-r from-brand-700 to-brand-600 border-brand-600 text-white'
                           : 'bg-neutral-50 dark:bg-neutral-800 border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400'}`}
                     >
                       <div className="font-semibold">{gw.label}</div>
@@ -350,7 +350,7 @@ export default function WalletPage() {
                 <button
                   onClick={() => handleTopUp(topupTab)}
                   disabled={!topupAmount || parseFloat(topupAmount) < 1}
-                  className="w-full py-2.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 rounded-lg text-xs font-semibold hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="w-full py-2.5 bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg text-xs font-semibold hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   Top Up {topupAmount ? fmt(topupAmount) : ''} via {topupTab === 'stripe' ? 'Stripe' : 'Paynow'}
                 </button>
@@ -395,7 +395,7 @@ export default function WalletPage() {
                 <button
                   onClick={handleWithdraw}
                   disabled={!withdrawAmount || parseFloat(withdrawAmount) < 5 || parseFloat(withdrawAmount) > (wallet?.balance || 0)}
-                  className="w-full py-2.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 rounded-lg text-xs font-semibold hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="w-full py-2.5 bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg text-xs font-semibold hover:opacity-90 transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   Submit Withdrawal Request
                 </button>

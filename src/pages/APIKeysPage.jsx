@@ -150,7 +150,7 @@ export default function APIKeysPage() {
     <div className="animate-fade-in">
       {toast && (
         <div className={`fixed top-4 right-4 px-4 py-3 rounded-lg text-xs font-medium z-50 shadow-lg max-w-xs
-          ${toast.type === 'error' ? 'bg-red-600 text-white' : 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950'}`}>
+          ${toast.type === 'error' ? 'bg-red-600 text-white' : 'bg-gradient-to-r from-brand-700 to-brand-600 text-white'}`}>
           {toast.message}
         </div>
       )}
@@ -236,7 +236,7 @@ export default function APIKeysPage() {
               <button
                 onClick={handleGenerate}
                 disabled={generating || !walletActive || !newKeyName.trim()}
-                className="px-4 py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 rounded-lg text-xs font-medium hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
+                className="px-4 py-2 bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg text-xs font-medium hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap"
               >
                 {generating ? 'Generating…' : 'Generate'}
               </button>

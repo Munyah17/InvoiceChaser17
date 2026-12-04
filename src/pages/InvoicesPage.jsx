@@ -275,7 +275,7 @@ export default function InvoicesPage() {
             Import CSV
             <input type="file" accept=".csv" className="hidden" onChange={importCSV} />
           </label>
-          <button onClick={() => setShowModal(true)} className="flex items-center gap-1.5 px-3 py-1.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">
+          <button onClick={() => setShowModal(true)} className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">
             + New Invoice
           </button>
         </div>

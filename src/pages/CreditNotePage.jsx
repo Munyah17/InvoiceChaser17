@@ -34,7 +34,7 @@ export default function CreditNotePage() {
           <h1 className="font-semibold text-lg text-neutral-900 dark:text-white">Credit Note</h1>
           <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Issue refunds or adjustments to customers</p>
         </div>
-        <button onClick={exportPDF} className="px-3 py-1.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">Export PDF</button>
+        <button onClick={exportPDF} className="px-3 py-1.5 bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">Export PDF</button>
       </div>
 
       <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5 space-y-4 max-w-lg">

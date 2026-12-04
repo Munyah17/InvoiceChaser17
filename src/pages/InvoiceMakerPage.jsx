@@ -200,7 +200,7 @@ export default function InvoiceMakerPage() {
           <h1 className="font-semibold text-lg text-neutral-900 dark:text-white">Invoice Maker</h1>
           <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">Create and export professional invoices</p>
         </div>
-        <button onClick={exportPDF} className="px-3 py-1.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">Export PDF</button>
+        <button onClick={exportPDF} className="px-3 py-1.5 bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">Export PDF</button>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -364,13 +364,13 @@ export default function InvoiceMakerPage() {
         {/* Preview */}
         <div className="lg:col-span-1">
           <div className="sticky top-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
-            <div className="bg-neutral-900 dark:bg-white px-5 py-4 flex justify-between items-start">
+            <div className="bg-gradient-to-r from-brand-700 to-brand-600 px-5 py-4 flex justify-between items-start">
               <div className="flex items-center gap-3">
                 {logo && (
                   <img src={logo} alt="Logo" className="w-10 h-10 object-contain rounded" />
                 )}
                 <div>
-                  <div className="text-white dark:text-neutral-950 text-lg font-bold">INVOICE</div>
+                  <div className="text-white text-lg font-bold">INVOICE</div>
                   <div className="text-neutral-400 dark:text-neutral-500 text-[10px]"># {meta.invoiceNumber}</div>
                 </div>
               </div>

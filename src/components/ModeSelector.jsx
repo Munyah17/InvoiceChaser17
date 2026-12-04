@@ -46,7 +46,7 @@ export default function ModeSelector() {
           disabled={changing}
           className={`px-3 py-1 text-xs font-medium rounded-lg transition ${
             userMode === 'business'
-              ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950'
+              ? 'bg-gradient-to-r from-brand-700 to-brand-600 text-white'
               : 'bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-300 dark:hover:bg-neutral-600'
           } disabled:opacity-50`}
         >
@@ -57,7 +57,7 @@ export default function ModeSelector() {
           disabled={changing}
           className={`px-3 py-1 text-xs font-medium rounded-lg transition ${
             userMode === 'accountant'
-              ? 'bg-neutral-900 dark:bg-white text-white dark:text-neutral-950'
+              ? 'bg-gradient-to-r from-brand-700 to-brand-600 text-white'
               : 'bg-neutral-200 dark:bg-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-300 dark:hover:bg-neutral-600'
           } disabled:opacity-50`}
         >

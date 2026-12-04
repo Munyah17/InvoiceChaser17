@@ -96,7 +96,7 @@ export default function CustomersPage() {
           <h1 className="font-semibold text-lg text-neutral-900 dark:text-white">Customers</h1>
           <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">{customerList.length} total</p>
         </div>
-        <button onClick={() => setShowModal(true)} className="flex items-center gap-1.5 px-3 py-1.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">
+        <button onClick={() => setShowModal(true)} className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">
           + Add Customer
         </button>
       </div>
@@ -192,7 +192,7 @@ export default function CustomersPage() {
               </div>
               <div className="flex gap-2 justify-end pt-2">
                 <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 rounded-lg text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">Cancel</button>
-                <button type="submit" className="px-4 py-2 rounded-lg text-xs font-medium bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 hover:opacity-90 transition-opacity">Add Customer</button>
+                <button type="submit" className="px-4 py-2 rounded-lg text-xs font-medium bg-gradient-to-r from-brand-700 to-brand-600 text-white hover:opacity-90 transition-opacity">Add Customer</button>
               </div>
             </form>
           </div>

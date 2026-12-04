@@ -98,7 +98,7 @@ export default function ProfilePage() {
           <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl p-5">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Your Plan</h3>
-              <span className="text-[10px] font-semibold bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 px-2 py-0.5 rounded-full capitalize">{planLabel}</span>
+              <span className="text-[10px] font-semibold bg-gradient-to-r from-brand-700 to-brand-600 text-white px-2 py-0.5 rounded-full capitalize">{planLabel}</span>
             </div>
             <div className="space-y-2">
               {features.map(f => (
@@ -113,7 +113,7 @@ export default function ProfilePage() {
               ))}
             </div>
             {planKey === 'free' && (
-              <Link to="/app/plans" className="mt-4 flex items-center justify-center gap-1.5 w-full py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity">
+              <Link to="/app/plans" className="mt-4 flex items-center justify-center gap-1.5 w-full py-2 bg-gradient-to-r from-brand-700 to-brand-600 text-white text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity">
                 <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 stroke-current fill-none stroke-2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" /></svg>
                 Upgrade to Pro
               </Link>

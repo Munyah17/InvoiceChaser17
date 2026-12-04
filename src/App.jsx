@@ -39,18 +39,12 @@ const WalletPage         = lazy(() => import('./pages/WalletPage'))
 const APIKeysPage        = lazy(() => import('./pages/APIKeysPage'))
 
 // QuickBooks Phase 1 - Accounting Features
-const AccountsPage       = lazy(() => import('./pages/AccountsPage'))
-const VendorsPage        = lazy(() => import('./pages/VendorsPage'))
-const ExpensesPage       = lazy(() => import('./pages/ExpensesPage'))
-const BillsPage          = lazy(() => import('./pages/BillsPage'))
-const FinancialReportsPage = lazy(() => import('./pages/FinancialReportsPage'))
-const RecurringInvoicesPage = lazy(() => import('./pages/RecurringInvoicesPage'))
 const DebtorsCreditorsPage = lazy(() => import('./pages/DebtorsCreditorsPage'))
 
 function PageLoader() {
   return (
     <div className="flex items-center justify-center min-h-[40vh]">
-      <div className="w-7 h-7 border-2 border-neutral-300 dark:border-neutral-600 border-t-transparent rounded-full animate-spin" />
+      <div className="w-7 h-7 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
     </div>
   )
 }
@@ -133,13 +127,6 @@ function App() {
               <Route path="wallet"        element={<WalletPage />} />
               <Route path="api-keys"      element={<APIKeysPage />} />
 
-              {/* QuickBooks Phase 1 - Accounting Routes */}
-              <Route path="accounts"           element={<AccountsPage />} />
-              <Route path="vendors"            element={<VendorsPage />} />
-              <Route path="expenses"           element={<ExpensesPage />} />
-              <Route path="bills"              element={<BillsPage />} />
-              <Route path="reports"            element={<FinancialReportsPage />} />
-              <Route path="recurring-invoices" element={<RecurringInvoicesPage />} />
               <Route path="debtors-creditors"  element={<DebtorsCreditorsPage />} />
 
               {/* Staff console (business ops) — admin + super_admin */}

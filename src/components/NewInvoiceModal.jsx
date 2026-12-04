@@ -160,7 +160,7 @@ export default function NewInvoiceModal({ isOpen, onClose, onSubmit, defaultCurr
           </div>
           <div className="flex gap-2 justify-end pt-2">
             <button type="button" onClick={onClose} className="px-4 py-2 rounded-lg text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">Cancel</button>
-            <button type="submit" className="px-4 py-2 rounded-lg text-xs font-medium bg-neutral-900 dark:bg-white text-white dark:text-neutral-950 hover:opacity-90 transition-opacity">
+            <button type="submit" className="px-4 py-2 rounded-lg text-xs font-medium bg-gradient-to-r from-brand-700 to-brand-600 text-white hover:opacity-90 transition-opacity">
               Create Invoice
             </button>
           </div>
