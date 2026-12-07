@@ -3,11 +3,16 @@ import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore'
 import { supabase } from '../lib/supabase'
 import { resolveRole, canAccessAdmin, isSuperAdmin } from '../utils/rbac'
+import { isTrialExpired } from '../utils/trial'
+import TrialGate from './TrialGate'
+
+const STAFF_ROLES = ['admin', 'super_admin']
 
 export function ProtectedRoute({ children }) {
-  const { setUser } = useStore()
+  const { setUser, loadRole } = useStore()
   const navigate = useNavigate()
   const [isAuth, setIsAuth] = useState(false)
+  const [trialBlocked, setTrialBlocked] = useState(false)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -16,6 +21,13 @@ export function ProtectedRoute({ children }) {
       if (user && !error) {
         setUser(user)
         setIsAuth(true)
+        // Resolve role/plan/trial from the server before deciding access —
+        // never trust the cached store values for the paywall check.
+        await loadRole()
+        const { userRole, userPlan, trialEndsAt } = useStore.getState()
+        if (!STAFF_ROLES.includes(userRole) && isTrialExpired(userPlan, trialEndsAt)) {
+          setTrialBlocked(true)
+        }
       } else {
         navigate('/login')
       }
@@ -23,7 +35,7 @@ export function ProtectedRoute({ children }) {
     }
 
     checkAuth()
-  }, [navigate, setUser])
+  }, [navigate, setUser, loadRole])
 
   if (loading) {
     return (
@@ -38,6 +50,10 @@ export function ProtectedRoute({ children }) {
 
   if (!isAuth) {
     return null
+  }
+
+  if (trialBlocked) {
+    return <TrialGate />
   }
 
   return children

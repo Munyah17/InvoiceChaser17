@@ -6,11 +6,11 @@ import { getPlanPrices } from '../lib/pricing'
 const PLANS = [
   {
     id: 'free',
-    name: 'Free',
+    name: 'Free Trial',
     price: 0,
-    period: 'forever',
-    features: ['1 invoice/week', 'Email reminders', 'PDF export', 'Basic analytics', '1 BOQ/week', '1 BOM/week'],
-    limits: { boqPerWeek: 1, invoicesPerWeek: 1, bomPerWeek: 1 },
+    period: '30 days',
+    features: ['30 days of full access', 'All Professional features unlocked', 'Everything in Pro — BOQ/BOM, API, automation'],
+    limits: { boqPerWeek: Infinity, invoicesPerMonth: Infinity },
   },
   {
     id: 'starter',

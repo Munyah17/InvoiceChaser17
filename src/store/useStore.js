@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import * as api from '../lib/api'
+import { isPaidPlan, trialDaysLeft } from '../utils/trial'
 
 export const useStore = create(
   persist(
@@ -36,6 +37,7 @@ export const useStore = create(
         default_currency: 'USD',
       },
       userPlan: 'free',
+      trialEndsAt: null,
       boqGenerations: { count: 0, weekStart: null },
       invoiceGenerations: { count: 0, weekStart: null },
       bomGenerations: { count: 0, weekStart: null },
@@ -56,11 +58,23 @@ export const useStore = create(
       setSettings: (settings) => set({ settings }),
       setLoading: (loading) => set({ loading }),
       setUserPlan: (plan) => set({ userPlan: plan }),
+      setTrialEndsAt: (trialEndsAt) => set({ trialEndsAt }),
       
+      // While the free trial is active, users get full Professional-level
+      // access so they experience the real product before the paywall.
+      effectivePlan: () => {
+        const state = get()
+        if (state.userRole === 'super_admin') return 'enterprise'
+        if (!isPaidPlan(state.userPlan) && (trialDaysLeft(state.trialEndsAt) ?? 0) > 0) {
+          return 'professional'
+        }
+        return state.userPlan || 'free'
+      },
+
       canGenerateBOQ: () => {
         const state = get()
         if (state.userRole === 'super_admin') return true
-        const plan = state.userPlan || 'free'
+        const plan = state.effectivePlan()
         const limits = { free: 1, starter: 5, professional: Infinity, business: Infinity, lifetime: Infinity, enterprise: Infinity }
         const limit = limits[plan] || 1
 
@@ -92,7 +106,7 @@ export const useStore = create(
       canGenerateInvoice: () => {
         const state = get()
         if (state.userRole === 'super_admin') return true
-        const plan = state.userPlan || 'free'
+        const plan = state.effectivePlan()
         const limits = { free: 1, starter: Infinity, professional: Infinity, business: Infinity, lifetime: Infinity, enterprise: Infinity }
         const limit = limits[plan] || 1
 
@@ -124,7 +138,7 @@ export const useStore = create(
       canGenerateBOM: () => {
         const state = get()
         if (state.userRole === 'super_admin') return true
-        const plan = state.userPlan || 'free'
+        const plan = state.effectivePlan()
         const limits = { free: 1, starter: 5, professional: Infinity, business: Infinity, lifetime: Infinity, enterprise: Infinity }
         const limit = limits[plan] || 1
 
@@ -155,7 +169,7 @@ export const useStore = create(
       
       canStore: (docType) => {
         if (get().userRole === 'super_admin') return true
-        const plan = get().userPlan || 'free'
+        const plan = get().effectivePlan()
         const perms = {
           free: ['invoices', 'boq', 'bom'],
           starter: ['invoices', 'boq', 'bom'],
@@ -329,8 +343,8 @@ export const useStore = create(
       
       loadRole: async () => {
         try {
-          const { role, plan } = await api.getUserRole()
-          set({ userRole: role, userPlan: plan || 'free' })
+          const { role, plan, trialEndsAt } = await api.getUserRole()
+          set({ userRole: role, userPlan: plan || 'free', trialEndsAt: trialEndsAt || null })
           return role
         } catch (e) {
           return null

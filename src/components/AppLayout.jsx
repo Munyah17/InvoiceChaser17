@@ -4,14 +4,19 @@ import Sidebar from './Sidebar'
 import { useStore } from '../store/useStore'
 import { signOut } from '../lib/supabase'
 import { useTheme } from '../context/ThemeContext'
+import { isPaidPlan, trialDaysLeft } from '../utils/trial'
 
 export default function AppLayout() {
-  const { user, settings, logout } = useStore()
+  const { user, settings, logout, userPlan, trialEndsAt } = useStore()
   const { theme, toggleTheme } = useTheme()
   const navigate = useNavigate()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [avatarOpen, setAvatarOpen] = useState(false)
+  const [bannerDismissed, setBannerDismissed] = useState(false)
   const avatarRef = useRef(null)
+
+  const trialDays = isPaidPlan(userPlan) ? null : trialDaysLeft(trialEndsAt)
+  const showTrialBanner = trialDays !== null && trialDays > 0 && !bannerDismissed
 
   const userInitial = settings?.full_name?.[0]?.toUpperCase() || user?.email?.[0]?.toUpperCase() || 'U'
   const displayName = settings?.full_name || user?.email?.split('@')[0] || 'User'
@@ -146,6 +151,30 @@ export default function AppLayout() {
         </div>
 
         <div className="flex-1 p-4 lg:p-6 w-full overflow-x-clip min-w-0">
+          {showTrialBanner && (
+            <div className={`mb-5 flex items-center gap-3 rounded-xl border px-4 py-3 text-[13px] ${
+              trialDays <= 7
+                ? 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-400/30 text-amber-800 dark:text-amber-300'
+                : 'bg-brand-50 dark:bg-brand-500/10 border-brand-200 dark:border-brand-400/30 text-brand-800 dark:text-brand-200'
+            }`}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-4 h-4 flex-shrink-0">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+              </svg>
+              <span className="flex-1">
+                <strong>{trialDays} day{trialDays === 1 ? '' : 's'} left</strong> in your free access — upgrade to keep your account running.
+              </span>
+              <Link to="/app/plans" className="font-semibold underline underline-offset-2 hover:opacity-80 whitespace-nowrap">
+                Upgrade
+              </Link>
+              <button
+                onClick={() => setBannerDismissed(true)}
+                className="opacity-60 hover:opacity-100 transition-opacity flex-shrink-0"
+                aria-label="Dismiss"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-4 h-4"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          )}
           <Outlet />
         </div>
       </main>

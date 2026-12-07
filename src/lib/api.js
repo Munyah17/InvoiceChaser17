@@ -9,7 +9,7 @@ export const getUserRole = async () => {
 
   const { data: profileData } = await supabase
     .from('profiles')
-    .select('role, plan')
+    .select('role, plan, trial_ends_at')
     .eq('id', user.id)
     .single()
 
@@ -18,7 +18,7 @@ export const getUserRole = async () => {
   const KNOWN_ROLES = ['user', 'admin', 'super_admin']
   if (profileData?.role) {
     const role = KNOWN_ROLES.includes(profileData.role) ? profileData.role : 'user'
-    return { role, plan: profileData.plan || 'free' }
+    return { role, plan: profileData.plan || 'free', trialEndsAt: profileData.trial_ends_at || null }
   }
 
   const { data: userData } = await supabase
@@ -27,7 +27,7 @@ export const getUserRole = async () => {
     .eq('id', user.id)
     .single()
 
-  return { role: resolveRole(null, userData?.is_admin), plan: 'free' }
+  return { role: resolveRole(null, userData?.is_admin), plan: 'free', trialEndsAt: null }
 }
 
 // Profile API

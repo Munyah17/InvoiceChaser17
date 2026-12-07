@@ -1,6 +1,7 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Button from '../components/Button'
+import Reveal from '../components/Reveal'
 import { useTheme } from '../context/ThemeContext'
 
 /* ── Icons ─────────────────────────────────────────────────── */
@@ -25,29 +26,6 @@ const Logo = () => (
     </span>
   </div>
 )
-
-/* ── Scroll reveal wrapper ─────────────────────────────────── */
-function Reveal({ children, className = '', delay = 0 }) {
-  const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const obs = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true)
-        obs.disconnect()
-      }
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
-    obs.observe(el)
-    return () => obs.disconnect()
-  }, [])
-  return (
-    <div ref={ref} className={`reveal ${visible ? 'visible' : ''} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
-      {children}
-    </div>
-  )
-}
 
 /* ── Section heading ───────────────────────────────────────── */
 function SectionHeading({ eyebrow, title, sub, dark = false }) {
@@ -426,7 +404,7 @@ export default function LandingPage() {
           </Reveal>
 
           {/* Customer portal */}
-          <Reveal delay={240} className="sm:col-span-2 lg:col-span-3">
+          <Reveal delay={240} className="sm:col-span-2 lg:col-span-2">
             <FeatureCard
               icon="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75M13 7a4 4 0 11-8 0 4 4 0 018 0z"
               title="Customer Portal"
@@ -435,7 +413,7 @@ export default function LandingPage() {
           </Reveal>
 
           {/* API + BOQ */}
-          <Reveal delay={300} className="sm:col-span-2 lg:col-span-3">
+          <Reveal delay={300} className="sm:col-span-2 lg:col-span-2">
             <FeatureCard
               icon="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
               title="API & BOQ/BOM Engine"
@@ -676,7 +654,7 @@ export default function LandingPage() {
         />
         <div className="space-y-3">
           {[
-            ['How does the free trial work?', 'Start with a 14-day free trial. No credit card required. Cancel anytime during the trial — your data stays safe if you come back later.'],
+            ['How does the free trial work?', 'Every new account gets 30 days of full access — every feature, no credit card required. When the trial ends, choose a plan to keep going. Your data stays safe either way.'],
             ['Can I switch plans later?', 'Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately and we prorate the difference.'],
             ['What payment methods do you accept?', 'We accept Stripe, Paynow (for Zimbabwe), EcoCash, and major credit cards. All payments are secure and encrypted.'],
             ['Does it work for Zimbabwean businesses?', 'Absolutely — Paynow and EcoCash support means your clients can pay with the methods they already use, while you get paid in your preferred currency.'],
@@ -743,7 +721,7 @@ export default function LandingPage() {
                   </Button>
                 </Link>
               </div>
-              <p className="mt-6 text-[12px] text-brand-200/80">14-day free trial · No credit card required · Cancel anytime</p>
+              <p className="mt-6 text-[12px] text-brand-200/80">30 days of full access free · No credit card required · Upgrade anytime</p>
             </div>
           </div>
         </Reveal>

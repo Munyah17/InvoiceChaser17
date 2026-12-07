@@ -3,6 +3,8 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { signUp, signIn, supabase } from '../lib/supabase'
 import { useStore } from '../store/useStore'
 import Button from '../components/Button'
+import Reveal from '../components/Reveal'
+import { useTheme } from '../context/ThemeContext'
 import { formatDateTime } from '../utils/dateFormat'
 
 const PLANS = [
@@ -10,9 +12,9 @@ const PLANS = [
     id: 'free',
     name: 'Free',
     price: 0,
-    period: 'forever',
-    description: 'Basic features',
-    features: ['1 invoice/week', 'Email reminders', 'PDF export'],
+    period: '30 days',
+    description: 'Try everything, no card needed',
+    features: ['30 days of full access', 'All Professional features', 'Upgrade anytime'],
   },
   {
     id: 'starter',
@@ -61,6 +63,17 @@ const PLANS = [
   },
 ]
 
+const Logo = () => (
+  <Link to="/" className="flex items-center gap-2.5 w-fit">
+    <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-400 text-white grid place-items-center shadow-[0_4px_14px_rgba(29,91,240,.35)]">
+      <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] fill-current"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+    </div>
+    <span className="font-display font-bold text-base tracking-tight text-slate-900 dark:text-white">
+      Invoice<em className="not-italic text-gradient">Chaser</em>
+    </span>
+  </Link>
+)
+
 export default function RegisterPage() {
   const [fullName, setFullName] = useState('')
   const [company, setCompany] = useState('')
@@ -72,6 +85,7 @@ export default function RegisterPage() {
   const [selectedPlan, setSelectedPlan] = useState('')
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
+  const { theme, toggleTheme } = useTheme()
   const { setUser, setSession } = useStore()
 
   const rawRedirect = searchParams.get('redirect')
@@ -184,34 +198,38 @@ export default function RegisterPage() {
     }
   }
 
+  const inputCls = 'w-full px-4 py-3 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-[14px] focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 transition-all'
+
   // Enterprise request submitted state
   if (submitted) {
     return (
-      <div className="min-h-screen bg-[#f8fafc] flex items-center justify-center p-6">
-        <div className="w-full max-w-md text-center">
-          <div className="w-20 h-20 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg viewBox="0 0 24 24" className="w-10 h-10 stroke-emerald-600 fill-none stroke-2">
+      <div className="relative min-h-screen bg-[#f7f9fc] dark:bg-[#060a13] flex items-center justify-center p-6 overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-brand-500/15 dark:bg-brand-600/20 blur-[120px]" />
+          <div className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-indigo-400/15 dark:bg-indigo-500/15 blur-[120px]" />
+        </div>
+        <div className="relative w-full max-w-md text-center">
+          <div className="w-20 h-20 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-400/30 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg viewBox="0 0 24 24" className="w-10 h-10 stroke-emerald-600 dark:stroke-emerald-400 fill-none stroke-2">
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </div>
-          <h1 className="font-display font-bold text-2xl text-slate-900 mb-3">
+          <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white mb-3">
             Request Submitted
           </h1>
-          <p className="text-slate-500 mb-2">
+          <p className="text-slate-500 dark:text-slate-400 mb-2">
             Thank you for your interest in our Enterprise plan.
           </p>
-          <p className="text-slate-500 mb-6">
-            Our team will review your request and contact you at <span className="text-slate-900 font-medium">{email}</span> shortly.
+          <p className="text-slate-500 dark:text-slate-400 mb-8">
+            Our team will review your request and contact you at <span className="text-slate-900 dark:text-white font-medium">{email}</span> shortly.
           </p>
-          <Link to="/app/dashboard">
-            <Button variant="primary" className="font-semibold">
-              Go to Dashboard
-            </Button>
-          </Link>
-          <div className="mt-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link to="/app/dashboard">
+              <Button variant="primary" className="font-semibold !rounded-xl px-6">Go to Dashboard</Button>
+            </Link>
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-brand-700 transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
                 <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
@@ -225,159 +243,172 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] py-12 px-4">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-400 flex items-center justify-center mx-auto mb-4 shadow-[0_8px_20px_rgba(29,91,240,.3)]">
-            <svg viewBox="0 0 24 24" className="w-8 h-8 fill-white">
-              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-            </svg>
-          </div>
-          <h1 className="font-display font-bold text-3xl text-slate-900 mb-2">Create Account</h1>
-          <p className="text-slate-500">Select a plan and fill in your details to get started</p>
+    <div className="relative min-h-screen bg-[#f7f9fc] dark:bg-[#060a13] py-12 px-4 overflow-hidden">
+      {/* ambient background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-brand-500/15 dark:bg-brand-600/20 blur-[120px] animate-drift" />
+        <div className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-indigo-400/15 dark:bg-indigo-500/15 blur-[120px] animate-drift" style={{ animationDelay: '-7s' }} />
+      </div>
+
+      <div className="relative max-w-4xl mx-auto">
+        <div className="flex justify-between items-center mb-8">
+          <Logo />
+          <button
+            onClick={toggleTheme}
+            className="w-9 h-9 grid place-items-center rounded-xl text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-300 bg-white/70 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 transition-all"
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-4 h-4"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            )}
+          </button>
         </div>
+
+        <Reveal className="text-center mb-10">
+          <h1 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.02em] mb-3">Create your account</h1>
+          <p className="text-slate-500 dark:text-slate-400">Pick a plan, fill in your details, and start your 30 days of full access.</p>
+        </Reveal>
 
         {/* Plan Selection */}
-        <div className="mb-8">
-          <h2 className="text-sm font-semibold text-slate-900 mb-4 text-center">Select a Plan</h2>
+        <Reveal delay={80} className="mb-8">
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {PLANS.map((plan) => (
-              <button
-                key={plan.id}
-                onClick={() => handlePlanSelect(plan.id)}
-                className={`relative text-left p-4 rounded-[14px] border-2 transition-all ${
-                  selectedPlan === plan.id
-                    ? 'border-brand-600 bg-brand-50 shadow-[0_6px_20px_rgba(29,91,240,.12)]'
-                    : 'border-[#e6ebf2] bg-white hover:border-brand-400'
-                }`}
-              >
-                {plan.popular && (
-                  <span className="absolute -top-2 left-3 bg-gradient-to-r from-brand-700 to-brand-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full tracking-wide uppercase">
-                    Popular
-                  </span>
-                )}
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-semibold text-sm text-slate-900">{plan.name}</span>
-                  {selectedPlan === plan.id && (
-                    <svg viewBox="0 0 24 24" className="w-4 h-4 stroke-brand-600 fill-none stroke-2">
-                      <polyline points="20 6 9 17 4 12" />
-                    </svg>
-                  )}
-                </div>
-                <div className="mb-2">
-                  {plan.price !== null ? (
-                    <span className="font-display font-bold text-lg text-slate-900">
-                      ${plan.price}<span className="text-xs font-normal text-slate-500">/{plan.period}</span>
+            {PLANS.map((plan) => {
+              const active = selectedPlan === plan.id
+              return (
+                <button
+                  key={plan.id}
+                  onClick={() => handlePlanSelect(plan.id)}
+                  className={`relative text-left p-4 rounded-2xl border-2 transition-all duration-200 ${
+                    active
+                      ? 'border-brand-600 bg-brand-50 dark:bg-brand-500/10 shadow-[0_8px_24px_rgba(29,91,240,.15)] dark:shadow-[0_8px_24px_rgba(29,91,240,.25)]'
+                      : 'border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] backdrop-blur hover:border-brand-400 dark:hover:border-brand-400/50'
+                  }`}
+                >
+                  {plan.popular && (
+                    <span className="absolute -top-2.5 left-3 bg-gradient-to-r from-brand-700 to-brand-500 text-white text-[9.5px] font-bold px-2.5 py-0.5 rounded-full tracking-wide uppercase">
+                      Popular
                     </span>
-                  ) : (
-                    <span className="font-display font-bold text-lg text-slate-900">Custom</span>
                   )}
-                </div>
-                <p className="text-[11px] text-slate-500">{plan.description}</p>
-              </button>
-            ))}
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className={`font-semibold text-sm ${active ? 'text-brand-800 dark:text-brand-200' : 'text-slate-900 dark:text-white'}`}>{plan.name}</span>
+                    {active && (
+                      <span className="w-5 h-5 rounded-full bg-brand-600 text-white grid place-items-center flex-shrink-0">
+                        <svg viewBox="0 0 24 24" className="w-3 h-3 stroke-white fill-none stroke-[3]"><polyline points="20 6 9 17 4 12"/></svg>
+                      </span>
+                    )}
+                  </div>
+                  <div className="mb-1">
+                    {plan.price !== null ? (
+                      <span className={`font-display font-bold text-lg ${active ? 'text-brand-800 dark:text-brand-200' : 'text-slate-900 dark:text-white'}`}>
+                        ${plan.price}<span className="text-[11px] font-normal text-slate-400 dark:text-slate-500">/{plan.period}</span>
+                      </span>
+                    ) : (
+                      <span className="font-display font-bold text-lg text-slate-900 dark:text-white">Custom</span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">{plan.description}</p>
+                </button>
+              )
+            })}
           </div>
-        </div>
+        </Reveal>
 
         {/* Account Form */}
-        <div className="bg-white border border-[#e6ebf2] rounded-[18px] p-8 shadow-[0_6px_20px_rgba(15,23,42,.08)] max-w-md mx-auto">
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div>
-              <label className="block text-sm font-medium text-slate-600 mb-2">
-                Full Name
-              </label>
-              <input
-                type="text"
-                placeholder="John Doe"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                className="w-full px-4 py-3 bg-white border border-[#e6ebf2] rounded-[10px] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
-              />
-            </div>
-            
-            <div>
-              <label className="block text-sm font-medium text-slate-600 mb-2">
-                Company Name
-              </label>
-              <input
-                type="text"
-                placeholder="Acme Inc"
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                className="w-full px-4 py-3 bg-white border border-[#e6ebf2] rounded-[10px] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-slate-600 mb-2">
-                Email Address
-              </label>
-              <input
-                type="email"
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3 bg-white border border-[#e6ebf2] rounded-[10px] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm font-medium text-slate-600 mb-2">
-                Password
-              </label>
-              <input
-                type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-3 bg-white border border-[#e6ebf2] rounded-[10px] text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
-              />
-              <p className="text-xs text-neutral-500 mt-2">Must be at least 6 characters</p>
-            </div>
-
-            {error && (
-              <div className="p-4 bg-red-50 border border-red-200 rounded-[10px] text-sm text-red-600">
-                {error}
+        <Reveal delay={160}>
+          <div className="bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 backdrop-blur-xl rounded-3xl p-7 sm:p-9 shadow-[0_20px_50px_rgba(13,42,110,.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,.4)] max-w-lg mx-auto">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[13px] font-medium text-slate-600 dark:text-slate-300 mb-2">Full Name</label>
+                  <input
+                    type="text"
+                    placeholder="John Doe"
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    className={inputCls}
+                  />
+                </div>
+                <div>
+                  <label className="block text-[13px] font-medium text-slate-600 dark:text-slate-300 mb-2">Company Name</label>
+                  <input
+                    type="text"
+                    placeholder="Acme Inc"
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                    className={inputCls}
+                  />
+                </div>
               </div>
-            )}
 
-            <Button
-              variant="primary"
-              className="w-full font-semibold text-lg py-4"
-              disabled={loading}
-            >
-              {loading ? (
-                <span className="flex items-center justify-center gap-2">
-                  <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"/>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
-                  </svg>
-                  Creating account...
-                </span>
-              ) : selectedPlan === 'enterprise' ? (
-                'Submit Request'
-              ) : selectedPlan && ['starter','professional','business','lifetime'].includes(selectedPlan) ? (
-                'Create Account & Proceed to Checkout'
-              ) : (
-                'Create Account'
+              <div>
+                <label className="block text-[13px] font-medium text-slate-600 dark:text-slate-300 mb-2">Email Address</label>
+                <input
+                  type="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className={inputCls}
+                />
+              </div>
+
+              <div>
+                <label className="block text-[13px] font-medium text-slate-600 dark:text-slate-300 mb-2">Password</label>
+                <input
+                  type="password"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className={inputCls}
+                />
+                <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5">Must be at least 6 characters</p>
+              </div>
+
+              {error && (
+                <div className="p-3.5 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-400/30 rounded-xl text-[13px] text-red-600 dark:text-red-400">
+                  {error}
+                </div>
               )}
-            </Button>
-          </form>
 
-          <div className="mt-8 pt-8 border-t border-[#e6ebf2]">
-            <p className="text-center text-slate-500">
-              Already have an account?{' '}
-              <Link to="/login" className="text-brand-600 font-medium hover:text-brand-800 hover:underline">
-                Sign in here
-              </Link>
-            </p>
+              <Button
+                variant="primary"
+                className="w-full font-semibold !rounded-xl !py-3.5"
+                disabled={loading}
+              >
+                {loading ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"/>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/>
+                    </svg>
+                    Creating account...
+                  </span>
+                ) : selectedPlan === 'enterprise' ? (
+                  'Submit Request'
+                ) : selectedPlan && ['starter','professional','business','lifetime'].includes(selectedPlan) ? (
+                  'Create Account & Proceed to Checkout'
+                ) : (
+                  'Create Account'
+                )}
+              </Button>
+            </form>
+
+            <div className="mt-6 pt-6 border-t border-slate-100 dark:border-white/10">
+              <p className="text-center text-[13px] text-slate-500 dark:text-slate-400">
+                Already have an account?{' '}
+                <Link to="/login" className="font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 hover:underline">
+                  Sign in here
+                </Link>
+              </p>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         <div className="mt-8 text-center">
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-white border border-[#e6ebf2] rounded-[11px] text-sm font-semibold text-slate-700 hover:border-brand-400 hover:text-brand-700 shadow-[0_1px_4px_rgba(15,23,42,.05)] transition-all"
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-brand-400 dark:hover:border-brand-400/50 transition-all"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
               <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
