@@ -250,7 +250,7 @@ export default function RegisterPage() {
         <div className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-indigo-400/15 dark:bg-indigo-500/15 blur-[120px] animate-drift" style={{ animationDelay: '-7s' }} />
       </div>
 
-      <div className="relative max-w-4xl mx-auto">
+      <div className="relative max-w-5xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <Logo />
           <button
@@ -273,14 +273,14 @@ export default function RegisterPage() {
 
         {/* Plan Selection */}
         <Reveal delay={80} className="mb-8">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5">
             {PLANS.map((plan) => {
               const active = selectedPlan === plan.id
               return (
                 <button
                   key={plan.id}
                   onClick={() => handlePlanSelect(plan.id)}
-                  className={`relative text-left p-4 rounded-2xl border-2 transition-all duration-200 ${
+                  className={`relative text-left p-5 rounded-2xl border-2 transition-all duration-200 min-h-[132px] flex flex-col ${
                     active
                       ? 'border-brand-600 bg-brand-50 dark:bg-brand-500/10 shadow-[0_8px_24px_rgba(29,91,240,.15)] dark:shadow-[0_8px_24px_rgba(29,91,240,.25)]'
                       : 'border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] backdrop-blur hover:border-brand-400 dark:hover:border-brand-400/50'
@@ -299,16 +299,16 @@ export default function RegisterPage() {
                       </span>
                     )}
                   </div>
-                  <div className="mb-1">
+                  <div className="mb-1.5">
                     {plan.price !== null ? (
-                      <span className={`font-display font-bold text-lg ${active ? 'text-brand-800 dark:text-brand-200' : 'text-slate-900 dark:text-white'}`}>
+                      <span className={`font-display font-bold text-xl ${active ? 'text-brand-800 dark:text-brand-200' : 'text-slate-900 dark:text-white'}`}>
                         ${plan.price}<span className="text-[11px] font-normal text-slate-400 dark:text-slate-500">/{plan.period}</span>
                       </span>
                     ) : (
-                      <span className="font-display font-bold text-lg text-slate-900 dark:text-white">Custom</span>
+                      <span className="font-display font-bold text-xl text-slate-900 dark:text-white">Custom</span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">{plan.description}</p>
+                  <p className="text-[11.5px] text-slate-500 dark:text-slate-400 mt-auto">{plan.description}</p>
                 </button>
               )
             })}
@@ -317,7 +317,7 @@ export default function RegisterPage() {
 
         {/* Account Form */}
         <Reveal delay={160}>
-          <div className="bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 backdrop-blur-xl rounded-3xl p-7 sm:p-9 shadow-[0_20px_50px_rgba(13,42,110,.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,.4)] max-w-lg mx-auto">
+          <div className="bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 backdrop-blur-xl rounded-3xl p-7 sm:p-10 shadow-[0_20px_50px_rgba(13,42,110,.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,.4)] max-w-xl mx-auto">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
