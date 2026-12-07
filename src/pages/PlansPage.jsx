@@ -8,8 +8,8 @@ const PLANS = [
     id: 'free',
     name: 'Free Trial',
     price: 0,
-    period: '30 days',
-    features: ['30 days of full access', 'All Professional features unlocked', 'Everything in Pro — BOQ/BOM, API, automation'],
+    period: '14 days',
+    features: ['14 days of full access', 'All Professional features unlocked', 'Everything in Pro — BOQ/BOM, API, automation'],
     limits: { boqPerWeek: Infinity, invoicesPerMonth: Infinity },
   },
   {

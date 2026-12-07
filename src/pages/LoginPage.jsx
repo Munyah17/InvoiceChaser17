@@ -189,7 +189,7 @@ export default function LoginPage() {
                 <p className="text-[#b9cdf5] text-sm leading-relaxed mb-7">Automated reminders, smart invoicing, and real-time tracking — the dashboard your clients never see but always feel.</p>
                 <ul className="space-y-3 text-sm text-[#dbe6ff]">
                   {[
-                    '30 days of full access — no card required',
+                    '14 days of full access — no card required',
                     'Reminders that actually get responses',
                     'Stripe, Paynow & EcoCash built in',
                   ].map(f => (

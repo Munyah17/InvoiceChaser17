@@ -12,9 +12,9 @@ const PLANS = [
     id: 'free',
     name: 'Free',
     price: 0,
-    period: '30 days',
+    period: '14 days',
     description: 'Try everything, no card needed',
-    features: ['30 days of full access', 'All Professional features', 'Upgrade anytime'],
+    features: ['14 days of full access', 'All Professional features', 'Upgrade anytime'],
   },
   {
     id: 'starter',
@@ -268,7 +268,7 @@ export default function RegisterPage() {
 
         <Reveal className="text-center mb-10">
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.02em] mb-3">Create your account</h1>
-          <p className="text-slate-500 dark:text-slate-400">Pick a plan, fill in your details, and start your 30 days of full access.</p>
+          <p className="text-slate-500 dark:text-slate-400">Pick a plan, fill in your details, and start your 14 days of full access.</p>
         </Reveal>
 
         {/* Plan Selection */}

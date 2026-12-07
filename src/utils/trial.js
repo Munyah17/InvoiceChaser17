@@ -1,7 +1,7 @@
 // Free-trial helpers. Every account gets TRIAL_DAYS of full access on the
 // 'free' plan; after trial_ends_at passes, a paid plan is required.
 
-export const TRIAL_DAYS = 30
+export const TRIAL_DAYS = 14
 
 const PAID_PLANS = ['starter', 'professional', 'business', 'pro', 'lifetime', 'enterprise']
 

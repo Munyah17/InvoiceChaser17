@@ -654,7 +654,7 @@ export default function LandingPage() {
         />
         <div className="space-y-3">
           {[
-            ['How does the free trial work?', 'Every new account gets 30 days of full access — every feature, no credit card required. When the trial ends, choose a plan to keep going. Your data stays safe either way.'],
+            ['How does the free trial work?', 'Every new account gets 14 days of full access — every feature, no credit card required. When the trial ends, choose a plan to keep going. Your data stays safe either way.'],
             ['Can I switch plans later?', 'Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately and we prorate the difference.'],
             ['What payment methods do you accept?', 'We accept Stripe, Paynow (for Zimbabwe), EcoCash, and major credit cards. All payments are secure and encrypted.'],
             ['Does it work for Zimbabwean businesses?', 'Absolutely — Paynow and EcoCash support means your clients can pay with the methods they already use, while you get paid in your preferred currency.'],
@@ -721,7 +721,7 @@ export default function LandingPage() {
                   </Button>
                 </Link>
               </div>
-              <p className="mt-6 text-[12px] text-brand-200/80">30 days of full access free · No credit card required · Upgrade anytime</p>
+              <p className="mt-6 text-[12px] text-brand-200/80">14 days of full access free · No credit card required · Upgrade anytime</p>
             </div>
           </div>
         </Reveal>

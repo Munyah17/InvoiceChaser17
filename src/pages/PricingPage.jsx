@@ -141,7 +141,7 @@ export default function PricingPage() {
             Choose your plan
           </h1>
           <p className="text-slate-500 dark:text-slate-400 text-base">
-            Start automating your invoice chasing today. Every account gets 30 days of full access — no credit card required.
+            Start automating your invoice chasing today. Every account gets 14 days of full access — no credit card required.
           </p>
         </Reveal>
 
@@ -283,7 +283,7 @@ export default function PricingPage() {
 
         <Reveal delay={200} className="text-center mt-12">
           <p className="text-slate-500 dark:text-slate-400 text-sm">
-            All plans include 30 days of full access. Upgrade anytime — cancel anytime.
+            All plans include 14 days of full access. Upgrade anytime — cancel anytime.
           </p>
         </Reveal>
       </div>

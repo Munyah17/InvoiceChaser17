@@ -27,7 +27,7 @@ export default function TrialGate() {
             </svg>
           </div>
           <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 mb-3">
-            Your free month has ended
+            Your free trial has ended
           </h1>
           <p className="text-slate-500 max-w-md mx-auto text-sm leading-relaxed">
             Thanks for trying InvoiceChaser — your invoices, customers and settings are safe.
