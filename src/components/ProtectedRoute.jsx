@@ -4,6 +4,7 @@ import { useStore } from '../store/useStore'
 import { supabase } from '../lib/supabase'
 import { resolveRole, canAccessAdmin, isSuperAdmin } from '../utils/rbac'
 import { isTrialExpired } from '../utils/trial'
+import { isDemoActive, getDemoSession, getDemoRole } from '../lib/demo'
 import TrialGate from './TrialGate'
 
 const STAFF_ROLES = ['admin', 'super_admin']
@@ -17,6 +18,15 @@ export function ProtectedRoute({ children }) {
 
   useEffect(() => {
     const checkAuth = async () => {
+      // TODO(remove-demo-users): demo session short-circuit — no backend auth
+      if (isDemoActive()) {
+        const demo = getDemoSession()
+        setUser(demo.user)
+        await loadRole()
+        setIsAuth(true)
+        setLoading(false)
+        return
+      }
       const { data: { user }, error } = await supabase.auth.getUser()
       if (user && !error) {
         setUser(user)
@@ -67,6 +77,18 @@ export function AdminRoute({ children }) {
 
   useEffect(() => {
     const checkAdminStatus = async () => {
+      // TODO(remove-demo-users): demo session short-circuit — no backend auth
+      if (isDemoActive()) {
+        const role = getDemoRole()
+        setUserRole(role)
+        if (!canAccessAdmin(role)) {
+          navigate('/app/dashboard')
+        } else {
+          setIsAdmin(true)
+        }
+        setLoading(false)
+        return
+      }
       // Always verify identity and role from server — never trust cached localStorage values
       const { data: { user }, error: authError } = await supabase.auth.getUser()
       if (!user || authError) {
@@ -129,6 +151,18 @@ export function SuperAdminRoute({ children }) {
 
   useEffect(() => {
     const checkSuperAdmin = async () => {
+      // TODO(remove-demo-users): demo session short-circuit — no backend auth
+      if (isDemoActive()) {
+        const role = getDemoRole()
+        setUserRole(role)
+        if (!isSuperAdmin(role)) {
+          navigate('/app/dashboard')
+        } else {
+          setIsSuper(true)
+        }
+        setLoading(false)
+        return
+      }
       // Always verify identity and role from server — never trust cached localStorage values
       const { data: { user }, error: authError } = await supabase.auth.getUser()
       if (!user || authError) {

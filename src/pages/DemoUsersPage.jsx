@@ -1,43 +1,41 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { signIn } from '../lib/supabase'
 import { useStore } from '../store/useStore'
 import { useTheme } from '../context/ThemeContext'
+import { startDemoSession } from '../lib/demo'
 
 // ─────────────────────────────────────────────────────────────────────────────
-// TEMPORARY — hardcoded demo credentials for testing all user roles.
-// REMOVE this page, its route in App.jsx, and this file before production.
+// TEMPORARY — demo access page. Simulates login client-side; no backend needed.
+// REMOVE this page, its route in App.jsx, and src/lib/demo*.js before production.
 // TODO(remove-demo-users): delete src/pages/DemoUsersPage.jsx + route
 // ─────────────────────────────────────────────────────────────────────────────
-const DEMO_USERS = [
+const DEMO_ROLES = [
   {
     role: 'Client',
     roleKey: 'user',
-    description: 'Standard customer dashboard — invoices, customers, reminders.',
+    roleValue: 'user',
+    plan: 'professional',
+    description: 'Standard customer dashboard — invoices, customers, reminders, BOQ/BOM.',
     landing: '/app/dashboard',
-    credentials: [
-      { label: 'Demo Client', email: 'demo.client@invoicechaser.app', password: 'demo1234' },
-      // Register any account at /register to get a client login instantly.
-    ],
+    personas: ['Demo Client', 'Tendai Moyo'],
   },
   {
     role: 'Admin',
     roleKey: 'admin',
+    roleValue: 'admin',
+    plan: 'business',
     description: 'Staff console — business ops, clients, revenue (no infra access).',
     landing: '/app/admin',
-    credentials: [
-      { label: 'Admin', email: 'hello@munya.co.zw', password: 'griezmann17' },
-    ],
+    personas: ['Demo Admin', 'Operations Lead'],
   },
   {
     role: 'Super Admin',
     roleKey: 'super_admin',
+    roleValue: 'super_admin',
+    plan: 'lifetime',
     description: 'Platform console — staff, roles, feature flags, infrastructure.',
     landing: '/app/console',
-    credentials: [
-      // EDIT: set the real super-admin password before relying on this card.
-      { label: 'Super Admin', email: 'munyamuzvidziwa19@gmail.com', password: 'CHANGE_ME' },
-    ],
+    personas: ['Demo Super Admin', 'Platform Owner'],
   },
 ]
 
@@ -49,39 +47,26 @@ const ROLE_COLORS = {
 
 export default function DemoUsersPage() {
   const [loadingKey, setLoadingKey] = useState(null)
-  const [error, setError] = useState('')
-  const [copiedKey, setCopiedKey] = useState(null)
   const navigate = useNavigate()
-  const { setUser, setSession, loadRole } = useStore()
+  const { setUser, setSession, setUserRole, setUserPlan, setTrialEndsAt } = useStore()
   const { theme, toggleTheme } = useTheme()
 
-  const signInAs = async (cred, key) => {
-    setError('')
+  const enterDemo = (demoRole, persona, key) => {
     setLoadingKey(key)
-    const { data, error: signInError } = await signIn(cred.email, cred.password)
-    if (signInError || !data?.user) {
-      setError(`Couldn't sign in as ${cred.label} (${cred.email}). Make sure this account exists in Supabase Auth.`)
-      setLoadingKey(null)
-      return
-    }
-    setUser(data.user)
-    setSession(data.session)
-    const role = await loadRole()
-    navigate(
-      role === 'super_admin' ? '/app/console'
-      : role === 'admin' ? '/app/admin'
-      : '/app/dashboard'
-    )
-  }
-
-  const copy = async (text, key) => {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopiedKey(key)
-      setTimeout(() => setCopiedKey(null), 1500)
-    } catch {
-      // clipboard unavailable — ignore
-    }
+    const demoSession = startDemoSession({
+      email: `${demoRole.roleKey}@demo.invoicechaser.app`,
+      label: persona,
+      roleKey: demoRole.roleKey,
+      role: demoRole.roleValue,
+      plan: demoRole.plan,
+    })
+    // Seed the store with the fake identity + paid plan (no trial banner/gate)
+    setUser(demoSession.user)
+    setSession(demoSession.fakeSession)
+    setUserRole(demoRole.roleValue)
+    setUserPlan(demoRole.plan)
+    setTrialEndsAt(null)
+    navigate(demoRole.landing)
   }
 
   return (
@@ -118,9 +103,9 @@ export default function DemoUsersPage() {
         <div className="mb-8 rounded-2xl border border-amber-300 dark:border-amber-400/40 bg-amber-50 dark:bg-amber-500/10 px-5 py-4 flex items-start gap-3">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5"><path d="M12 9v4m0 4h.01M10.3 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.7 3.86a2 2 0 00-3.4 0z"/></svg>
           <div>
-            <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">Temporary demo access</p>
+            <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">Temporary demo mode</p>
             <p className="text-[13px] text-amber-700/80 dark:text-amber-300/70 mt-0.5">
-              These credentials are hardcoded for testing and will be removed soon. Do not use in production.
+              Sign-in is simulated entirely in your browser — no account or database needed. Data resets on refresh. Remove before production.
             </p>
           </div>
         </div>
@@ -128,20 +113,12 @@ export default function DemoUsersPage() {
         <div className="text-center mb-10">
           <h1 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.02em] mb-3">Demo Users</h1>
           <p className="text-slate-500 dark:text-slate-400 max-w-lg mx-auto text-[15px]">
-            One-click sign in to test each dashboard. Accounts must exist in Supabase Auth — create a client account at{' '}
-            <Link to="/register" className="text-brand-600 dark:text-brand-400 font-semibold hover:underline">/register</Link>{' '}
-            if needed.
+            Pick a role and jump straight into a fully seeded dashboard — invoices, customers, reminders and payments included.
           </p>
         </div>
 
-        {error && (
-          <div className="mb-6 p-4 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-400/30 rounded-xl text-[13px] text-red-600 dark:text-red-400 max-w-2xl mx-auto">
-            {error}
-          </div>
-        )}
-
         <div className="grid md:grid-cols-3 gap-5">
-          {DEMO_USERS.map((u) => (
+          {DEMO_ROLES.map((u) => (
             <div key={u.roleKey} className="bg-white/85 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 backdrop-blur rounded-3xl p-6 flex flex-col">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="font-display font-bold text-lg text-slate-900 dark:text-white">{u.role}</h2>
@@ -149,53 +126,36 @@ export default function DemoUsersPage() {
                   {u.roleKey.replace('_', ' ')}
                 </span>
               </div>
-              <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-relaxed mb-5 flex-1">{u.description}</p>
+              <p className="text-[12.5px] text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-1">{u.description}</p>
 
-              <div className="space-y-2 mb-5">
-                {u.credentials.map((c) => {
-                  const key = `${u.roleKey}-${c.email}`
+              <div className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wide mb-2">Plan: {u.plan}</div>
+              <div className="space-y-2">
+                {u.personas.map((persona) => {
+                  const key = `${u.roleKey}-${persona}`
                   const busy = loadingKey === key
                   return (
-                    <div key={c.email} className="rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.03] p-3">
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">{c.label}</span>
-                        <button
-                          onClick={() => copy(`${c.email} / ${c.password}`, key)}
-                          className="text-[10.5px] font-medium text-brand-600 dark:text-brand-400 hover:underline"
-                        >
-                          {copiedKey === key ? 'Copied!' : 'Copy'}
-                        </button>
-                      </div>
-                      <div className="text-[12.5px] font-mono text-slate-800 dark:text-slate-200 break-all">{c.email}</div>
-                      <div className="text-[12.5px] font-mono text-slate-500 dark:text-slate-400">{c.password}</div>
-                      <button
-                        onClick={() => signInAs(c, key)}
-                        disabled={busy}
-                        className="mt-3 w-full py-2.5 rounded-xl bg-gradient-to-r from-brand-700 to-brand-500 text-white text-[13px] font-semibold hover:opacity-95 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
-                      >
-                        {busy ? (
-                          <>
-                            <svg className="animate-spin h-3.5 w-3.5" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"/></svg>
-                            Signing in…
-                          </>
-                        ) : `Sign in as ${u.role}`}
-                      </button>
-                    </div>
+                    <button
+                      key={persona}
+                      onClick={() => enterDemo(u, persona, key)}
+                      disabled={busy}
+                      className="w-full flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.03] px-4 py-3 hover:border-brand-400 dark:hover:border-brand-400/50 hover:bg-brand-50/60 dark:hover:bg-brand-500/10 transition-all disabled:opacity-50"
+                    >
+                      <span className="text-[13px] font-medium text-slate-800 dark:text-slate-200 text-left">{persona}</span>
+                      <span className="text-[11px] font-semibold text-brand-600 dark:text-brand-400 whitespace-nowrap">
+                        {busy ? 'Entering…' : 'Enter →'}
+                      </span>
+                    </button>
                   )
                 })}
               </div>
-
-              {u.roleKey === 'user' && (
-                <Link to="/register" className="text-center text-[12px] font-medium text-brand-600 dark:text-brand-400 hover:underline">
-                  Don't have a client account? Register one
-                </Link>
-              )}
             </div>
           ))}
         </div>
 
         <p className="text-center text-[12px] text-slate-400 dark:text-slate-500 mt-10">
           <Link to="/login" className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Regular sign in</Link>
+          {' · '}
+          <Link to="/register" className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Create real account</Link>
           {' · '}
           <Link to="/" className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Back to homepage</Link>
         </p>
