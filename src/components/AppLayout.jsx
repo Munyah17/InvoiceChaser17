@@ -40,7 +40,7 @@ export default function AppLayout() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#0a0f1e] overflow-x-clip">
+    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#060a13] overflow-x-clip">
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Mobile backdrop — sits above content, below sidebar */}
@@ -51,7 +51,7 @@ export default function AppLayout() {
         />
       )}
 
-      <main className="lg:ml-[200px] min-h-screen flex flex-col overflow-x-clip">
+      <main className="lg:ml-[260px] min-h-screen flex flex-col overflow-x-clip">
         {/* Mobile top bar */}
         <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-neutral-950 dark:bg-neutral-950 border-b border-neutral-800 sticky top-0 z-30">
           {/* Hamburger */}

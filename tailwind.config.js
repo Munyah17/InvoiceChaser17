@@ -1,3 +1,5 @@
+import colors from 'tailwindcss/colors'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
@@ -40,6 +42,12 @@ export default {
           700: '#1440a0',
           800: '#0e2a6e',
           900: '#0a1f4d',
+        },
+        // Portal used pure-neutral blacks; remap the whole scale to the
+        // homepage's blue-tinted slate palette (950 = the navy #060a13).
+        neutral: {
+          ...colors.slate,
+          950: '#060a13',
         }
       },
       borderRadius: {
