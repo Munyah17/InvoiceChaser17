@@ -203,7 +203,7 @@ export default function Sidebar({ isOpen, onClose }) {
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
           </svg>
         </div>
-        <span className="font-display font-bold text-white text-xs tracking-tight flex-1 truncate">Invoice<em className="not-italic text-brand-400">Chaser</em></span>
+        <span className="font-display font-bold text-white text-sm tracking-tight flex-1 truncate">Invoice<em className="not-italic text-brand-400">Chaser</em></span>
         <button
           onClick={onClose}
           className="lg:hidden text-neutral-500 hover:text-white transition-colors p-0.5"
@@ -220,7 +220,7 @@ export default function Sidebar({ isOpen, onClose }) {
         <nav className="flex-1 px-3 py-3 flex flex-col gap-0.5 overflow-y-auto overscroll-y-contain">
           {/* Role badge */}
           <div className="flex items-center gap-1.5 px-2.5 py-1.5 mb-1">
-            <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
               userRole === 'super_admin'
                 ? 'bg-brand-600 text-white'
                 : 'bg-brand-500/20 text-brand-400'
@@ -229,7 +229,7 @@ export default function Sidebar({ isOpen, onClose }) {
             </span>
           </div>
 
-          <div className="px-2.5 pb-1 text-[9px] font-bold text-neutral-600 uppercase tracking-widest">Staff Console</div>
+          <div className="px-2.5 pb-1 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Staff Console</div>
 
           {staffNavItems.map((item) => {
             const isActive = isTabActive('/app/admin', item.tab)
@@ -238,13 +238,13 @@ export default function Sidebar({ isOpen, onClose }) {
                 key={`admin-${item.tab}`}
                 to={`/app/admin?tab=${item.tab}`}
                 onClick={handleNavClick}
-                className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150 ${
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 ${
                   isActive
                     ? 'bg-white text-neutral-950'
                     : 'text-neutral-400 hover:text-white hover:bg-white/5'
                 }`}
               >
-                <span className="w-3.5 h-3.5 flex-shrink-0">{icons[item.icon]}</span>
+                <span className="w-4 h-4 flex-shrink-0">{icons[item.icon]}</span>
                 <span className="truncate">{item.label}</span>
               </Link>
             )
@@ -253,7 +253,7 @@ export default function Sidebar({ isOpen, onClose }) {
           {/* Platform console — super_admin only */}
           {isSuper && (
             <>
-              <div className="px-2.5 pb-1 pt-3 text-[9px] font-bold text-neutral-600 uppercase tracking-widest">Platform Console</div>
+              <div className="px-2.5 pb-1 pt-3 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Platform Console</div>
               {platformNavItems.map((item) => {
                 const isActive = isTabActive('/app/console', item.tab)
                 return (
@@ -261,13 +261,13 @@ export default function Sidebar({ isOpen, onClose }) {
                     key={`console-${item.tab}`}
                     to={`/app/console?tab=${item.tab}`}
                     onClick={handleNavClick}
-                    className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150 ${
+                    className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 ${
                       isActive
                         ? 'bg-white text-neutral-950'
                         : 'text-neutral-400 hover:text-white hover:bg-white/5'
                     }`}
                   >
-                    <span className="w-3.5 h-3.5 flex-shrink-0">{icons[item.icon]}</span>
+                    <span className="w-4 h-4 flex-shrink-0">{icons[item.icon]}</span>
                     <span className="truncate">{item.label}</span>
                   </Link>
                 )
@@ -275,22 +275,22 @@ export default function Sidebar({ isOpen, onClose }) {
             </>
           )}
 
-          <div className="px-2.5 pb-1 pt-3 text-[9px] font-bold text-neutral-600 uppercase tracking-widest">Tools</div>
+          <div className="px-2.5 pb-1 pt-3 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Tools</div>
 
           <Link
             to="/app/client-access"
             onClick={handleNavClick}
-            className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150 ${
+            className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 ${
               location.pathname === '/app/client-access'
                 ? 'bg-blue-600 text-white'
                 : 'text-neutral-400 hover:text-white hover:bg-white/5'
             }`}
           >
-            <span className="w-3.5 h-3.5 flex-shrink-0">{icons['client-access']}</span>
+            <span className="w-4 h-4 flex-shrink-0">{icons['client-access']}</span>
             <span className="truncate">Client Access</span>
           </Link>
 
-          <div className="px-2.5 pb-1 pt-3 text-[9px] font-bold text-neutral-600 uppercase tracking-widest">Account</div>
+          <div className="px-2.5 pb-1 pt-3 text-[11px] font-bold text-neutral-500 uppercase tracking-widest">Account</div>
 
           {adminAccountItems.map((item) => {
             const isActive = location.pathname === item.path
@@ -299,13 +299,13 @@ export default function Sidebar({ isOpen, onClose }) {
                 key={item.path}
                 to={item.path}
                 onClick={handleNavClick}
-                className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150 ${
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 ${
                   isActive
                     ? 'bg-white text-neutral-950'
                     : 'text-neutral-400 hover:text-white hover:bg-white/5'
                 }`}
               >
-                <span className="w-3.5 h-3.5 flex-shrink-0">{icons[item.icon]}</span>
+                <span className="w-4 h-4 flex-shrink-0">{icons[item.icon]}</span>
                 <span className="truncate">{item.label}</span>
               </Link>
             )
@@ -321,13 +321,13 @@ export default function Sidebar({ isOpen, onClose }) {
                 key={item.path}
                 to={item.path}
                 onClick={handleNavClick}
-                className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all duration-150 ${
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 ${
                   isActive
                     ? 'bg-white text-neutral-950'
                     : 'text-neutral-400 hover:text-white hover:bg-white/5'
                 }`}
               >
-                <span className="w-3.5 h-3.5 flex-shrink-0">{icons[item.icon]}</span>
+                <span className="w-4 h-4 flex-shrink-0">{icons[item.icon]}</span>
                 <span className="truncate">{item.label}</span>
               </Link>
             )
@@ -339,17 +339,17 @@ export default function Sidebar({ isOpen, onClose }) {
       <div className="px-3 py-3 border-t border-neutral-800 space-y-2 flex-shrink-0">
         <button
           onClick={toggleTheme}
-          className="flex items-center gap-2.5 w-full px-2.5 py-1.5 rounded-md text-neutral-400 hover:text-white hover:bg-white/5 transition-all text-xs font-medium"
+          className="flex items-center gap-2.5 w-full px-2.5 py-1.5 rounded-md text-neutral-400 hover:text-white hover:bg-white/5 transition-all text-sm font-medium"
         >
           {theme === 'dark' ? (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 flex-shrink-0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4 flex-shrink-0">
               <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
               <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
               <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
               <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
             </svg>
           ) : (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 flex-shrink-0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4 flex-shrink-0">
               <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
             </svg>
           )}
@@ -358,9 +358,9 @@ export default function Sidebar({ isOpen, onClose }) {
 
         <button
           onClick={handleLogout}
-          className="flex items-center gap-2.5 w-full px-2.5 py-1.5 rounded-md text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-all text-xs font-medium"
+          className="flex items-center gap-2.5 w-full px-2.5 py-1.5 rounded-md text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-all text-sm font-medium"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-3.5 h-3.5 flex-shrink-0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="w-4 h-4 flex-shrink-0">
             <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
           </svg>
           Sign Out
@@ -371,12 +371,12 @@ export default function Sidebar({ isOpen, onClose }) {
           onClick={handleNavClick}
           className="flex items-center gap-2.5 px-2.5 py-2 rounded-md bg-neutral-900 border border-neutral-800 hover:border-neutral-700 transition-colors"
         >
-          <div className="w-6 h-6 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-[10px] font-semibold text-neutral-300 flex-shrink-0">
+          <div className="w-7 h-7 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-xs font-semibold text-neutral-300 flex-shrink-0">
             {userInitial}
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-[11px] text-white font-medium truncate">{displayName}</div>
-            <div className="text-[9px] text-neutral-500 truncate">{displayEmail}</div>
+            <div className="text-xs text-white font-medium truncate">{displayName}</div>
+            <div className="text-[10px] text-neutral-500 truncate">{displayEmail}</div>
           </div>
         </Link>
       </div>
