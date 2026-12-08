@@ -34,14 +34,14 @@ function SectionHeading({ eyebrow, title, sub, dark = false }) {
       <span className={`inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[.1em] uppercase px-3.5 py-1.5 rounded-full mb-4 border ${
         dark
           ? 'text-brand-300 bg-brand-500/10 border-brand-400/20'
-          : 'text-brand-600 bg-brand-50 border-brand-100'
+          : 'text-brand-600 bg-brand-50 border-brand-100 dark:text-brand-300 dark:bg-brand-500/10 dark:border-brand-400/20'
       }`}>
         {eyebrow}
       </span>
-      <h2 className={`font-display font-bold text-3xl sm:text-4xl lg:text-[2.75rem] tracking-[-0.02em] leading-[1.15] ${dark ? 'text-white' : 'text-slate-900'}`}>
+      <h2 className={`font-display font-bold text-3xl sm:text-4xl lg:text-[2.75rem] tracking-[-0.02em] leading-[1.15] ${dark ? 'text-white' : 'text-slate-900 dark:text-white'}`}>
         {title}
       </h2>
-      {sub && <p className={`mt-4 text-[15px] leading-relaxed ${dark ? 'text-slate-400' : 'text-slate-500'}`}>{sub}</p>}
+      {sub && <p className={`mt-4 text-[15px] leading-relaxed ${dark ? 'text-slate-400' : 'text-slate-500 dark:text-slate-400'}`}>{sub}</p>}
     </Reveal>
   )
 }
@@ -70,11 +70,11 @@ export default function LandingPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#f7f9fc] dark:bg-[#060a13] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <div className="min-h-screen bg-[#f7f9fc] dark:bg-[#0a1730] text-slate-900 dark:text-slate-100 transition-colors duration-300">
       {/* ── Header ─────────────────────────────────────────────── */}
       <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/85 dark:bg-[#060a13]/85 backdrop-blur-xl border-b border-slate-200/70 dark:border-white/10 shadow-[0_4px_24px_rgba(15,23,42,.06)]'
+          ? 'bg-white/85 dark:bg-[#0a1730]/85 backdrop-blur-xl border-b border-slate-200/70 dark:border-white/10 shadow-[0_4px_24px_rgba(15,23,42,.06)]'
           : 'bg-transparent border-b border-transparent'
       }`}>
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 h-[68px] flex items-center gap-6">
@@ -125,7 +125,7 @@ export default function LandingPage() {
 
         {/* Mobile nav */}
         <div className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-300 ease-out ${menuOpen ? 'max-h-[420px] opacity-100' : 'max-h-0 opacity-0'}`}>
-          <nav className="px-5 pb-5 pt-2 bg-white/95 dark:bg-[#0a0f1c]/95 backdrop-blur-xl border-t border-slate-200/70 dark:border-white/10 flex flex-col">
+          <nav className="px-5 pb-5 pt-2 bg-white/95 dark:bg-[#0b1a33]/95 backdrop-blur-xl border-t border-slate-200/70 dark:border-white/10 flex flex-col">
             {navLinks.map(l => (
               <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)}
                 className="px-3 py-3.5 text-[15px] font-medium text-slate-700 dark:text-slate-200 border-b border-slate-100 dark:border-white/5 last:border-0 hover:text-brand-700 dark:hover:text-brand-300 transition-colors">
@@ -178,16 +178,21 @@ export default function LandingPage() {
             <Reveal delay={80}>
               <h1 className="font-display font-bold text-[2.4rem] leading-[1.08] sm:text-6xl lg:text-[4rem] tracking-[-0.03em] text-slate-900 dark:text-white">
                 Stop chasing payments.<br className="hidden sm:block" />
-                <span className="text-gradient">Start getting paid.</span>
+                <span className="relative inline-block">
+                  <span className="text-gradient">Start getting paid.</span>
+                  <svg viewBox="0 0 320 14" className="absolute -bottom-2 left-0 w-full h-[10px] text-brand-500/70 dark:text-brand-400/70" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M3 10 Q 160 -4 317 8" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+                  </svg>
+                </span>
               </h1>
             </Reveal>
             <Reveal delay={160}>
-              <p className="text-slate-500 dark:text-slate-400 text-[15.5px] sm:text-base max-w-[480px] mx-auto lg:mx-0 mt-6 mb-9 leading-relaxed">
+              <p className="text-slate-500 dark:text-slate-300 text-[15.5px] sm:text-base max-w-[480px] mx-auto lg:mx-0 mt-6 mb-9 leading-relaxed">
                 Automated reminders, smart invoicing, and real-time tracking — so invoices turn into payments without you lifting a finger.
               </p>
             </Reveal>
             <Reveal delay={240}>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-10">
+              <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mb-5">
                 <Link to="/register" className="w-full sm:w-auto">
                   <Button variant="primary" size="lg" className="w-full sm:w-auto !rounded-xl font-semibold !px-7 !py-3.5 text-[15px]">
                     Get Started Free <ArrowIcon />
@@ -199,9 +204,17 @@ export default function LandingPage() {
                   </Button>
                 </Link>
               </div>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-1.5 mb-10">
+                {['No credit card required', '14-day free trial', 'Cancel anytime'].map(t => (
+                  <span key={t} className="inline-flex items-center gap-1.5 text-[12px] font-medium text-slate-500 dark:text-slate-400">
+                    <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 stroke-emerald-500 fill-none stroke-[2.5]"><polyline points="20 6 9 17 4 12"/></svg>
+                    {t}
+                  </span>
+                ))}
+              </div>
             </Reveal>
             <Reveal delay={320}>
-              <div className="flex items-center justify-center lg:justify-start gap-8 sm:gap-10">
+              <div className="flex items-center justify-center lg:justify-start gap-8 sm:gap-10 mb-8">
                 {[
                   ['60%', 'Faster payments'],
                   ['500+', 'Businesses'],
@@ -211,6 +224,14 @@ export default function LandingPage() {
                     <strong className="font-display text-xl sm:text-2xl text-slate-900 dark:text-white">{v}</strong>
                     <span className="text-[11.5px] text-slate-400 dark:text-slate-500 mt-0.5">{l}</span>
                   </div>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                <span className="text-[10.5px] font-semibold uppercase tracking-[.1em] text-slate-400 dark:text-slate-500 mr-1">Collect via</span>
+                {['Stripe', 'Paynow', 'EcoCash', 'Bank Transfer'].map(p => (
+                  <span key={p} className="px-3 py-1.5 rounded-full text-[11px] font-semibold bg-white/80 dark:bg-white/[0.06] border border-slate-200/80 dark:border-white/10 text-slate-600 dark:text-slate-300">
+                    {p}
+                  </span>
                 ))}
               </div>
             </Reveal>
@@ -223,7 +244,7 @@ export default function LandingPage() {
               <div className="absolute inset-[10%_4%] rounded-full bg-brand-500/25 dark:bg-brand-500/20 blur-[80px]" />
 
               {/* Main invoice card */}
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] bg-white/90 dark:bg-[#0d1526]/90 border border-slate-200/80 dark:border-white/10 backdrop-blur-xl rounded-2xl shadow-[0_24px_70px_rgba(13,42,110,.18)] dark:shadow-[0_24px_70px_rgba(0,0,0,.5)] p-5 animate-float">
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] bg-white/90 dark:bg-[#12233f]/90 border border-slate-200/80 dark:border-white/10 backdrop-blur-xl rounded-2xl shadow-[0_24px_70px_rgba(13,42,110,.18)] dark:shadow-[0_24px_70px_rgba(0,0,0,.5)] p-5 animate-float">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
                     <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-600 to-brand-400 grid place-items-center">
@@ -264,9 +285,10 @@ export default function LandingPage() {
                 { cls: 'top-[4%] -left-[2%]', delay: '0s', ring: true, icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z', title: 'Invoice #1043', sub: 'Reminder sent · Acme Corp' },
                 { cls: 'top-[38%] -right-[4%]', delay: '1.5s', icon: 'M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z', title: 'Payment received', sub: 'EcoCash · $86.50' },
                 { cls: 'bottom-[6%] left-[6%]', delay: '3s', icon: 'M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2a2 2 0 01-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9', title: '3 reminders queued', sub: 'Next send: tomorrow 9:00' },
+                { cls: '-top-[2%] right-[12%]', delay: '2.2s', icon: 'M15 12a3 3 0 11-6 0 3 3 0 016 0zM2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z', title: 'Invoice viewed', sub: 'Acme Corp · 2m ago' },
               ].map((c, i) => (
                 <div key={i}
-                  className={`absolute ${c.cls} flex items-center gap-3 bg-white/90 dark:bg-[#111a2e]/90 border border-slate-200/80 dark:border-white/10 backdrop-blur-xl rounded-xl px-3.5 py-2.5 shadow-[0_10px_30px_rgba(13,42,110,.14)] dark:shadow-[0_10px_30px_rgba(0,0,0,.45)] animate-float-slow`}
+                  className={`absolute ${c.cls} flex items-center gap-3 bg-white/90 dark:bg-[#16294a]/90 border border-slate-200/80 dark:border-white/10 backdrop-blur-xl rounded-xl px-3.5 py-2.5 shadow-[0_10px_30px_rgba(13,42,110,.14)] dark:shadow-[0_10px_30px_rgba(0,0,0,.45)] animate-float-slow`}
                   style={{ animationDelay: c.delay }}
                 >
                   <div className="relative w-8 h-8 rounded-lg bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-brand-300 grid place-items-center flex-shrink-0">
@@ -285,7 +307,7 @@ export default function LandingPage() {
 
         {/* Mobile product visual */}
         <div className="relative lg:hidden px-5 pb-12 -mt-2">
-          <div className="max-w-[400px] mx-auto bg-white/90 dark:bg-[#0d1526]/90 border border-slate-200/80 dark:border-white/10 backdrop-blur-xl rounded-2xl p-5 shadow-[0_20px_50px_rgba(13,42,110,.16)] dark:shadow-[0_20px_50px_rgba(0,0,0,.5)]">
+          <div className="max-w-[400px] mx-auto bg-white/90 dark:bg-[#12233f]/90 border border-slate-200/80 dark:border-white/10 backdrop-blur-xl rounded-2xl p-5 shadow-[0_20px_50px_rgba(13,42,110,.16)] dark:shadow-[0_20px_50px_rgba(0,0,0,.5)]">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-600 to-brand-400 grid place-items-center">
@@ -315,7 +337,7 @@ export default function LandingPage() {
         </div>
 
         {/* bottom fade into next section */}
-        <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-b from-transparent to-[#f7f9fc] dark:to-[#060a13] pointer-events-none" />
+        <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-b from-transparent to-[#f7f9fc] dark:to-[#0a1730] pointer-events-none" />
       </section>
 
       {/* ── Payment methods strip ──────────────────────────────── */}
@@ -461,7 +483,7 @@ export default function LandingPage() {
             ].map((s, i) => (
               <Reveal key={s.n} delay={i * 120} className="relative">
                 <div className="text-center h-full bg-white dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 rounded-3xl p-7 pt-14 hover:-translate-y-1.5 hover:shadow-[0_20px_44px_rgba(13,42,110,.12)] dark:hover:shadow-[0_20px_44px_rgba(0,0,0,.4)] transition-all duration-300">
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-400 text-white grid place-items-center shadow-[0_10px_24px_rgba(29,91,240,.35)] border-4 border-slate-100 dark:border-[#0b1120]">
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-400 text-white grid place-items-center shadow-[0_10px_24px_rgba(29,91,240,.35)] border-4 border-slate-100 dark:border-[#0e1f3a]">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-7 h-7"><path d={s.icon}/></svg>
                   </div>
                   <h3 className="font-display font-bold text-slate-900 dark:text-white mt-3 mb-2 text-[16px]">{s.title}</h3>

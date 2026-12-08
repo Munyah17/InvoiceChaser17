@@ -40,7 +40,7 @@ export default function AppLayout() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#060a13] overflow-x-clip">
+    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#0a1730] overflow-x-clip">
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
       {/* Mobile backdrop — sits above content, below sidebar */}

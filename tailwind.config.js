@@ -44,10 +44,13 @@ export default {
           900: '#0a1f4d',
         },
         // Portal used pure-neutral blacks; remap the whole scale to the
-        // homepage's blue-tinted slate palette (950 = the navy #060a13).
+        // homepage's blue-tinted palette. The dark end is a saturated
+        // navy ramp, not near-black slate.
         neutral: {
           ...colors.slate,
-          950: '#060a13',
+          800: '#1b2c4d',
+          900: '#12233f',
+          950: '#0a1730',
         }
       },
       borderRadius: {
