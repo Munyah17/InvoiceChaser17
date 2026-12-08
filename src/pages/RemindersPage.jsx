@@ -5,6 +5,7 @@ import Button from '../components/Button'
 import Input from '../components/Input'
 import { formatDate } from '../utils/dateFormat'
 import { generateReminderEmail } from '../utils/invoiceGenerator'
+import { isDemoActive } from '../demo/session'
 
 export default function RemindersPage() {
   const { user, reminders, templates, setTemplates, updateReminder, loadReminders, settings } = useStore()
@@ -66,10 +67,15 @@ export default function RemindersPage() {
     )
 
     try {
-      const { error: fnError } = await supabase.functions.invoke('send_reminder_email', {
-        body: { to: invoice.customer_email, subject, html, text }
-      })
-      if (fnError) throw fnError
+      if (isDemoActive()) {
+        // demo: simulate the send — nothing leaves the browser
+        await new Promise(r => setTimeout(r, 400))
+      } else {
+        const { error: fnError } = await supabase.functions.invoke('send_reminder_email', {
+          body: { to: invoice.customer_email, subject, html, text }
+        })
+        if (fnError) throw fnError
+      }
       await updateReminder(reminder.id, { status: 'sent', sent_at: new Date().toISOString() })
     } catch (err) {
       console.error('Failed to send reminder:', err)

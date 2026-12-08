@@ -1,6 +1,7 @@
 import jsPDF from 'jspdf'
-import autoTable from 'jspdf-autotable'
 import { formatDate } from './dateFormat'
+import { formatCurrency } from './currency'
+import { drawHeader, drawParty, drawMetaList, drawItemsTable, drawTotals, drawNotes, drawFooter } from './pdfTemplate'
 
 /**
  * Generate a PDF invoice and download it
@@ -11,65 +12,53 @@ import { formatDate } from './dateFormat'
  */
 export const generateInvoicePDF = (invoice, customer, company, type = 'invoice') => {
   const doc = new jsPDF()
-  
+
   const title = type === 'quotation' ? 'QUOTATION' : type === 'proforma' ? 'PROFORMA INVOICE' : 'INVOICE'
-  
-  // Add company header
-  doc.setFontSize(20)
-  doc.setTextColor(0, 0, 0)
-  doc.text(title, 105, 20, { align: 'center' })
-  
-  // Invoice details
-  doc.setFontSize(10)
-  doc.setFontSize(12)
-  doc.text(`${title} #: ${invoice.invoice_number}`, 20, 40)
-  doc.text(`Date: ${formatDate(new Date())}`, 20, 50)
-  if (type === 'invoice') {
-    doc.text(`Due Date: ${formatDate(invoice.due_date)}`, 20, 60)
-  } else {
-    doc.text(`Valid Until: ${formatDate(invoice.due_date)}`, 20, 60)
-  }
-  
-  // Company info
-  doc.text(company.company_name || 'Your Company', 140, 40)
-  doc.text(company.email || 'email@company.com', 140, 50)
-  
-  // Customer info
-  doc.setFontSize(11)
-  doc.text(type === 'quotation' ? 'Quote For:' : 'Bill To:', 20, 80)
-  doc.setFontSize(10)
-  doc.text(customer.name || 'Customer Name', 20, 90)
-  doc.text(customer.email || 'customer@email.com', 20, 100)
-  
-  // Invoice table
-  const tableData = [
-    ['Description', 'Qty', 'Unit Price', 'Total'],
-    [invoice.description || 'Services', '1', `$${invoice.amount}`, `$${invoice.amount}`],
-  ]
-  
-  autoTable(doc, {
-    startY: 120,
-    head: [tableData[0]],
-    body: [tableData[1]],
-    theme: 'striped',
-    headStyles: { fillColor: [0, 0, 0] },
+  const currency = invoice.currency || 'USD'
+  const fmt = (n) => formatCurrency(n, currency)
+
+  const contentY = drawHeader(doc, {
+    title,
+    docNumber: invoice.invoice_number,
+    logo: company.logo,
+    companyName: company.company_name || 'Your Company',
+    companyLines: [company.email, company.phone].filter(Boolean),
+    status: type === 'invoice' && invoice.status ? { text: invoice.status } : null,
   })
-  
-  // Total
-  const finalY = doc.lastAutoTable.finalY + 10
-  doc.setFontSize(12)
-  doc.setFont(undefined, 'bold')
-  doc.text(`Total: $${invoice.amount}`, 140, finalY)
-  
-  // Notes
-  if (invoice.notes) {
-    doc.setFontSize(10)
-    doc.setFont(undefined, 'normal')
-    doc.text('Notes:', 20, finalY + 20)
-    doc.text(invoice.notes, 20, finalY + 30, { maxWidth: 170 })
-  }
-  
-  // Save PDF
+
+  drawParty(doc, contentY, {
+    label: type === 'quotation' ? 'Quote For' : 'Bill To',
+    name: customer.name || 'Customer Name',
+    lines: [customer.email, customer.phone, customer.address].filter(Boolean),
+  })
+
+  drawMetaList(doc, contentY, [
+    ['Issue Date', formatDate(invoice.created_at || new Date())],
+    [type === 'invoice' ? 'Due Date' : 'Valid Until', formatDate(invoice.due_date)],
+  ])
+
+  const tableEnd = drawItemsTable(doc, contentY + 24, {
+    head: ['Description', 'Qty', 'Unit Price', 'Amount'],
+    body: [[invoice.description || 'Services', '1', fmt(invoice.amount), fmt(invoice.amount)]],
+    columnStyles: {
+      0: { cellWidth: 96 },
+      1: { halign: 'center', cellWidth: 16 },
+      2: { halign: 'right', cellWidth: 35 },
+      3: { halign: 'right', cellWidth: 35 },
+    },
+  })
+
+  drawTotals(doc, tableEnd, [
+    { label: 'Subtotal', value: fmt(invoice.amount) },
+    { label: 'Total Due', value: fmt(invoice.amount), total: true },
+  ])
+
+  drawNotes(doc, tableEnd, [
+    { heading: 'Notes', body: invoice.notes },
+    { heading: 'Payment', body: invoice.payment_link ? `Pay online: ${invoice.payment_link}` : null },
+  ])
+
+  drawFooter(doc)
   doc.save(`${title}_${invoice.invoice_number}.pdf`)
 }
 

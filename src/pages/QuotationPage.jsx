@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import jsPDF from 'jspdf'
-import autoTable from 'jspdf-autotable'
 import { formatDate } from '../utils/dateFormat'
+import { useStore } from '../store/useStore'
+import { drawHeader, drawParty, drawMetaList, drawItemsTable, drawTotals, drawNotes, drawFooter } from '../utils/pdfTemplate'
 
 export default function QuotationPage() {
+  const { settings, user } = useStore()
   const [items, setItems] = useState([{ description: '', qty: 1, price: 0 }])
   const [client, setClient] = useState({ name: '', email: '', address: '' })
   const [quoteNum, setQuoteNum] = useState(`QT-${Date.now().toString().slice(-6)}`)
@@ -36,54 +38,49 @@ export default function QuotationPage() {
 
   const exportPDF = () => {
     const doc = new jsPDF()
-    let headerLeftX = 14
-    if (logo) {
-      try {
-        doc.addImage(logo, 'JPEG', 14, 6, 28, 28)
-        headerLeftX = 48
-      } catch {
-        // fallback: no logo rendered
-      }
-    }
-    doc.setFontSize(18)
-    doc.text('QUOTATION', headerLeftX, 20)
-    doc.setFontSize(10)
-    doc.text(`# ${quoteNum}`, headerLeftX, 28)
-    doc.text(`Valid for: ${validDays} days`, headerLeftX, 34)
-    doc.text(`Date: ${formatDate(new Date())}`, headerLeftX, 40)
-    doc.text(`To: ${client.name}`, 14, logo ? 60 : 50)
-    doc.text(`Email: ${client.email}`, 14, logo ? 66 : 56)
-    if (client.address) doc.text(`Address: ${client.address}`, 14, logo ? 72 : 62)
+    const fmt = (n) => `$${Number(n || 0).toFixed(2)}`
 
-    const body = items.map(i => [i.description, i.qty.toString(), `$${i.price.toFixed(2)}`, `$${(i.qty * i.price).toFixed(2)}`])
-    autoTable(doc, { startY: 65, head: [['Description', 'Qty', 'Unit Price', 'Total']], body, theme: 'grid', headStyles: { fillColor: [0, 0, 0] } })
+    const contentY = drawHeader(doc, {
+      title: 'Quotation',
+      docNumber: quoteNum,
+      logo,
+      companyName: settings.company_name || 'Your Company',
+      companyLines: [settings.email || user?.email],
+    })
 
-    const finalY = (doc.lastAutoTable?.finalY || 65) + 10
-    doc.setFontSize(12)
-    doc.text(`Total: $${total.toFixed(2)}`, 150, finalY, { align: 'right' })
-    
-    if (paymentMethod) {
-      doc.setFontSize(10)
-      doc.text(`Payment Method: ${paymentMethod}`, 14, finalY + 12)
-    }
-    
-    if (notes) {
-      doc.setFontSize(10)
-      doc.text('Notes:', 14, finalY + 22)
-      doc.setFontSize(9)
-      const noteLines = doc.splitTextToSize(notes, 180)
-      doc.text(noteLines, 14, finalY + 28)
-    }
-    
-    if (terms) {
-      const termsY = finalY + (notes ? 42 : 22)
-      doc.setFontSize(10)
-      doc.text('Terms & Conditions:', 14, termsY)
-      doc.setFontSize(9)
-      const termLines = doc.splitTextToSize(terms, 180)
-      doc.text(termLines, 14, termsY + 6)
-    }
-    
+    drawParty(doc, contentY, {
+      label: 'Quote For',
+      name: client.name || 'Client Name',
+      lines: [client.email, client.address].filter(Boolean),
+    })
+
+    drawMetaList(doc, contentY, [
+      ['Date', formatDate(new Date())],
+      ['Valid For', `${validDays} days`],
+    ])
+
+    const tableEnd = drawItemsTable(doc, contentY + 24, {
+      head: ['Description', 'Qty', 'Unit Price', 'Total'],
+      body: items.map(i => [i.description, i.qty.toString(), fmt(i.price), fmt(i.qty * i.price)]),
+      columnStyles: {
+        0: { cellWidth: 96 },
+        1: { cellWidth: 16, halign: 'center' },
+        2: { cellWidth: 35, halign: 'right' },
+        3: { cellWidth: 35, halign: 'right' },
+      },
+    })
+
+    drawTotals(doc, tableEnd, [
+      { label: 'Total', value: fmt(total), total: true },
+    ])
+
+    drawNotes(doc, tableEnd, [
+      { heading: 'Payment Method', body: paymentMethod },
+      { heading: 'Notes', body: notes },
+      { heading: 'Terms & Conditions', body: terms },
+    ])
+
+    drawFooter(doc)
     doc.save(`Quotation_${quoteNum}.pdf`)
   }
 

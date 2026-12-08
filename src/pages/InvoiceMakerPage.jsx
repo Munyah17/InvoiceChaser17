@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import jsPDF from 'jspdf'
-import autoTable from 'jspdf-autotable'
 import { useStore } from '../store/useStore'
+import { drawHeader, drawParty, drawMetaList, drawItemsTable, drawTotals, drawNotes, drawFooter } from '../utils/pdfTemplate'
 import { CURRENCIES, formatCurrency } from '../utils/currency'
 
 export default function InvoiceMakerPage() {
@@ -72,79 +72,35 @@ export default function InvoiceMakerPage() {
 
   const exportPDF = () => {
     const doc = new jsPDF()
-    const pageW = doc.internal.pageSize.getWidth()
 
-    // Header band
-    doc.setFillColor(0, 0, 0)
-    doc.rect(0, 0, pageW, 40, 'F')
-    doc.setTextColor(255, 255, 255)
-
-    let headerLeftX = 14
-    if (logo) {
-      try {
-        doc.addImage(logo, 'JPEG', 14, 6, 28, 28)
-        headerLeftX = 48
-      } catch {
-        // fallback: no logo rendered
-      }
-    }
-
-    doc.setFontSize(22)
-    doc.text('INVOICE', headerLeftX, 18)
-    doc.setFontSize(10)
-    doc.text(`# ${meta.invoiceNumber}`, headerLeftX, 26)
-    doc.text(`Date: ${meta.date}`, headerLeftX, 32)
-
-    // Company info (right side of header)
-    doc.setFontSize(9)
-    const companyLines = [company.name, ...company.address.split('\n'), company.email, company.phone, company.taxId]
-    let y = 14
-    companyLines.forEach(line => {
-      if (line.trim()) {
-        doc.text(line, pageW - 14, y, { align: 'right' })
-        y += 5
-      }
+    const contentY = drawHeader(doc, {
+      title: 'Invoice',
+      docNumber: meta.invoiceNumber,
+      logo,
+      companyName: company.name,
+      companyLines: [...company.address.split('\n'), company.email, company.phone, company.taxId],
     })
 
-    // Client info
-    doc.setTextColor(0, 0, 0)
-    doc.setFontSize(11)
-    doc.text('BILL TO', 14, 52)
-    doc.setFontSize(10)
-    const clientY = 58
-    doc.text(client.name || 'Client Name', 14, clientY)
-    doc.setFontSize(9)
-    let cy = clientY + 5
-    if (client.address) {
-      client.address.split('\n').forEach(line => {
-        doc.text(line, 14, cy)
-        cy += 4.5
-      })
-    }
-    if (client.email) { doc.text(client.email, 14, cy); cy += 4.5 }
-    if (client.phone) { doc.text(client.phone, 14, cy) }
+    drawParty(doc, contentY, {
+      label: 'Bill To',
+      name: client.name || 'Client Name',
+      lines: [...(client.address || '').split('\n'), client.email, client.phone].filter(Boolean),
+    })
 
-    // Invoice meta right side
-    doc.setFontSize(9)
-    let my = 52
-    if (meta.dueDate) { doc.text(`Due Date: ${meta.dueDate}`, pageW - 14, my, { align: 'right' }); my += 5 }
-    if (meta.poNumber) { doc.text(`PO #: ${meta.poNumber}`, pageW - 14, my, { align: 'right' }); my += 5 }
-
-    // Table
-    const body = items.map(i => [
-      i.description || '—',
-      i.quantity.toString(),
-      fmt(i.rate),
-      fmt(i.quantity * i.rate),
+    drawMetaList(doc, contentY, [
+      ['Date', meta.date],
+      ['Due Date', meta.dueDate],
+      ['PO #', meta.poNumber],
     ])
 
-    autoTable(doc, {
-      startY: 78,
-      head: [['Description', 'Qty', 'Rate', 'Amount']],
-      body,
-      theme: 'grid',
-      headStyles: { fillColor: [0, 0, 0], textColor: [255, 255, 255] },
-      styles: { fontSize: 9 },
+    const tableEnd = drawItemsTable(doc, contentY + 26, {
+      head: ['Description', 'Qty', 'Rate', 'Amount'],
+      body: items.map(i => [
+        i.description || '—',
+        i.quantity.toString(),
+        fmt(i.rate),
+        fmt(i.quantity * i.rate),
+      ]),
       columnStyles: {
         0: { cellWidth: 'auto' },
         1: { cellWidth: 25, halign: 'center' },
@@ -153,43 +109,19 @@ export default function InvoiceMakerPage() {
       },
     })
 
-    const finalY = doc.lastAutoTable.finalY + 10
-    const rightX = pageW - 14
+    drawTotals(doc, tableEnd, [
+      { label: 'Subtotal', value: fmt(subtotal) },
+      ...(taxRate > 0 ? [{ label: `Tax (${taxRate}%)`, value: fmt(taxAmount) }] : []),
+      ...(discount > 0 ? [{ label: 'Discount', value: `-${fmt(discount)}` }] : []),
+      { label: 'Total', value: fmt(total), total: true },
+    ])
 
-    doc.setFontSize(10)
-    doc.text(`Subtotal:`, rightX - 50, finalY)
-    doc.text(fmt(subtotal), rightX, finalY, { align: 'right' })
+    drawNotes(doc, tableEnd, [
+      { heading: 'Notes', body: notes },
+      { heading: 'Terms & Conditions', body: terms },
+    ])
 
-    if (taxRate > 0) {
-      doc.text(`Tax (${taxRate}%):`, rightX - 50, finalY + 6)
-      doc.text(fmt(taxAmount), rightX, finalY + 6, { align: 'right' })
-    }
-    if (discount > 0) {
-      doc.text(`Discount:`, rightX - 50, finalY + 12)
-      doc.text(`-${fmt(discount)}`, rightX, finalY + 12, { align: 'right' })
-    }
-
-    doc.setFontSize(12)
-    doc.setFont(undefined, 'bold')
-    doc.text('TOTAL:', rightX - 50, finalY + 22)
-    doc.text(fmt(total), rightX, finalY + 22, { align: 'right' })
-    doc.setFont(undefined, 'normal')
-
-    if (notes) {
-      doc.setFontSize(9)
-      doc.text('Notes:', 14, finalY + 36)
-      const noteLines = doc.splitTextToSize(notes, 100)
-      doc.text(noteLines, 14, finalY + 42)
-    }
-
-    if (terms) {
-      doc.setFontSize(9)
-      const termsY = notes ? finalY + 55 : finalY + 36
-      doc.text('Terms & Conditions:', 14, termsY)
-      const termLines = doc.splitTextToSize(terms, 100)
-      doc.text(termLines, 14, termsY + 6)
-    }
-
+    drawFooter(doc)
     doc.save(`${meta.invoiceNumber}.pdf`)
   }
 

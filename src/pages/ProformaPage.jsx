@@ -1,9 +1,11 @@
 import { useState } from 'react'
 import jsPDF from 'jspdf'
-import autoTable from 'jspdf-autotable'
 import { formatDate } from '../utils/dateFormat'
+import { useStore } from '../store/useStore'
+import { drawHeader, drawParty, drawMetaList, drawItemsTable, drawTotals, drawNotes, drawFooter } from '../utils/pdfTemplate'
 
 export default function ProformaPage() {
+  const { settings, user } = useStore()
   const [items, setItems] = useState([{ description: '', qty: 1, price: 0 }])
   const [client, setClient] = useState({ name: '', email: '', address: '' })
   const [proformaNum, setProformaNum] = useState(`PI-${Date.now().toString().slice(-6)}`)
@@ -37,52 +39,50 @@ export default function ProformaPage() {
 
   const exportPDF = () => {
     const doc = new jsPDF()
-    let headerLeftX = 14
-    if (logo) {
-      try {
-        doc.addImage(logo, 'JPEG', 14, 6, 28, 28)
-        headerLeftX = 48
-      } catch {
-        // fallback: no logo rendered
-      }
-    }
-    doc.setFontSize(20)
-    doc.text('PROFORMA INVOICE', headerLeftX, 20)
-    doc.setFontSize(10)
-    doc.text(`# ${proformaNum}`, headerLeftX, 30)
-    doc.text(`Date: ${formatDate(new Date())}`, headerLeftX, 36)
-    doc.text(`Delivery: ${deliveryDate || 'TBD'}`, headerLeftX, 42)
-    doc.text(`Bill To:`, 14, logo ? 60 : 55)
-    doc.text(client.name, 14, logo ? 66 : 61)
-    doc.text(client.email, 14, logo ? 72 : 67)
-    doc.text(client.address, 14, logo ? 78 : 73)
+    const fmt = (n) => `$${Number(n || 0).toFixed(2)}`
 
-    const body = items.map(i => [i.description, i.qty.toString(), `$${i.price.toFixed(2)}`, `$${(i.qty * i.price).toFixed(2)}`])
-    autoTable(doc, { startY: 82, head: [['Description', 'Qty', 'Unit Price', 'Total']], body, theme: 'grid', headStyles: { fillColor: [0, 0, 0] } })
+    const contentY = drawHeader(doc, {
+      title: 'Proforma Invoice',
+      docNumber: proformaNum,
+      logo,
+      companyName: settings.company_name || 'Your Company',
+      companyLines: [settings.email || user?.email],
+    })
 
-    const finalY = (doc.lastAutoTable?.finalY || 82) + 10
-    doc.text(`Subtotal: $${subtotal.toFixed(2)}`, 150, finalY, { align: 'right' })
-    doc.text(`Tax (15%): $${tax.toFixed(2)}`, 150, finalY + 6, { align: 'right' })
-    doc.setFontSize(12)
-    doc.text(`Total: $${total.toFixed(2)}`, 150, finalY + 14, { align: 'right' })
-    
-    if (notes) {
-      doc.setFontSize(10)
-      doc.text('Notes:', 14, finalY + 25)
-      doc.setFontSize(9)
-      const noteLines = doc.splitTextToSize(notes, 180)
-      doc.text(noteLines, 14, finalY + 31)
-    }
-    
-    if (terms) {
-      const termsY = finalY + (notes ? 45 : 25)
-      doc.setFontSize(10)
-      doc.text('Terms & Conditions:', 14, termsY)
-      doc.setFontSize(9)
-      const termLines = doc.splitTextToSize(terms, 180)
-      doc.text(termLines, 14, termsY + 6)
-    }
-    
+    drawParty(doc, contentY, {
+      label: 'Bill To',
+      name: client.name || 'Client Name',
+      lines: [client.email, client.address].filter(Boolean),
+    })
+
+    drawMetaList(doc, contentY, [
+      ['Date', formatDate(new Date())],
+      ['Delivery', deliveryDate || 'TBD'],
+    ])
+
+    const tableEnd = drawItemsTable(doc, contentY + 24, {
+      head: ['Description', 'Qty', 'Unit Price', 'Total'],
+      body: items.map(i => [i.description, i.qty.toString(), fmt(i.price), fmt(i.qty * i.price)]),
+      columnStyles: {
+        0: { cellWidth: 96 },
+        1: { cellWidth: 16, halign: 'center' },
+        2: { cellWidth: 35, halign: 'right' },
+        3: { cellWidth: 35, halign: 'right' },
+      },
+    })
+
+    drawTotals(doc, tableEnd, [
+      { label: 'Subtotal', value: fmt(subtotal) },
+      { label: 'Tax (15%)', value: fmt(tax) },
+      { label: 'Total', value: fmt(total), total: true },
+    ])
+
+    drawNotes(doc, tableEnd, [
+      { heading: 'Notes', body: notes },
+      { heading: 'Terms & Conditions', body: terms },
+    ])
+
+    drawFooter(doc)
     doc.save(`Proforma_${proformaNum}.pdf`)
   }
 

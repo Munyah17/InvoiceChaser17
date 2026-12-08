@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import jsPDF from 'jspdf'
 import { formatDate } from '../utils/dateFormat'
+import { useStore } from '../store/useStore'
+import { drawHeader, drawParty, drawMetaList, drawItemsTable, drawTotals, drawNotes, drawFooter } from '../utils/pdfTemplate'
 
 export default function CreditNotePage() {
+  const { settings, user } = useStore()
   const [client, setClient] = useState({ name: '', email: '' })
   const [noteNum, setNoteNum] = useState(`CN-${Date.now().toString().slice(-6)}`)
   const [originalInvoice, setOriginalInvoice] = useState('')
@@ -12,18 +15,44 @@ export default function CreditNotePage() {
 
   const exportPDF = () => {
     const doc = new jsPDF()
-    doc.setFontSize(18)
-    doc.text('CREDIT NOTE', 14, 20)
-    doc.setFontSize(10)
-    doc.text(`# ${noteNum}`, 14, 30)
-    doc.text(`Date: ${date || formatDate(new Date())}`, 14, 36)
-    doc.text(`To: ${client.name}`, 14, 48)
-    doc.text(`Email: ${client.email}`, 14, 54)
-    doc.text(`Original Invoice: ${originalInvoice}`, 14, 64)
-    doc.text(`Reason: ${reason}`, 14, 70)
-    doc.text(`Amount: $${parseFloat(amount || 0).toFixed(2)}`, 14, 80)
-    doc.setFontSize(12)
-    doc.text('This credit note can be applied against future invoices.', 14, 95)
+    const fmt = (n) => `$${Number(n || 0).toFixed(2)}`
+
+    const contentY = drawHeader(doc, {
+      title: 'Credit Note',
+      docNumber: noteNum,
+      companyName: settings.company_name || 'Your Company',
+      companyLines: [settings.email || user?.email],
+    })
+
+    drawParty(doc, contentY, {
+      label: 'Issued To',
+      name: client.name || 'Customer',
+      lines: [client.email].filter(Boolean),
+    })
+
+    drawMetaList(doc, contentY, [
+      ['Date', date || formatDate(new Date())],
+      ['Original Invoice', originalInvoice],
+    ])
+
+    const tableEnd = drawItemsTable(doc, contentY + 24, {
+      head: ['Reason', 'Amount'],
+      body: [[reason || 'Credit adjustment', fmt(amount)]],
+      columnStyles: {
+        0: { cellWidth: 130 },
+        1: { cellWidth: 52, halign: 'right' },
+      },
+    })
+
+    drawTotals(doc, tableEnd, [
+      { label: 'Total Credit', value: fmt(amount), total: true },
+    ])
+
+    drawNotes(doc, tableEnd, [
+      { heading: 'Notes', body: 'This credit note can be applied against future invoices.' },
+    ])
+
+    drawFooter(doc)
     doc.save(`CreditNote_${noteNum}.pdf`)
   }
 

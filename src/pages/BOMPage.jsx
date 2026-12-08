@@ -13,8 +13,8 @@ import {
   HARDWARE_STORES,
 } from '../utils/smartBOQEngine'
 import jsPDF from 'jspdf'
-import autoTable from 'jspdf-autotable'
 import { formatDate } from '../utils/dateFormat'
+import { drawHeader, drawMetaList, drawItemsTable, drawTotals, drawFooter } from '../utils/pdfTemplate'
 
 // Zimbabwe hardware shops
 const ZIMBABWE_SHOPS = [
@@ -66,7 +66,7 @@ const DISCIPLINES = [
 const EMPTY_CUSTOM = { name: '', category: '', quantity: 1, unit: 'each', price: '', shop: 'Other' }
 
 export default function BOMPage() {
-  const { userPlan } = useStore()
+  const { userPlan, settings, user } = useStore()
   const [items, setItems] = useState([])
   const [searchQuery, setSearchQuery] = useState('')
   const [searchResults, setSearchResults] = useState([])
@@ -167,55 +167,49 @@ export default function BOMPage() {
 
     try {
       const doc = new jsPDF()
+      const fmt = (n) => `$${Number(n || 0).toFixed(2)}`
 
-      // Add logo if exists
-      if (logo) {
-        try {
-          doc.addImage(logo, 'JPEG', 14, 6, 28, 28)
-        } catch (e) {
-          console.warn('Logo could not be added:', e)
-        }
-      }
-
-      // Header
-      doc.setFontSize(18)
-      doc.text('Bill of Materials', logo ? 48 : 14, 20)
-      doc.setFontSize(10)
-      doc.text(`Discipline: ${discipline || 'General'}`, logo ? 48 : 14, 28)
-      doc.text(`Generated: ${formatDate(new Date())}`, logo ? 48 : 14, 34)
-
-      // Table body
-      const body = items.map(item => [
-        item.name?.substring(0, 30) || '',
-        item.category || '',
-        String(item.quantity || 0),
-        item.unit || '',
-        `$${Number(item.price || 0).toFixed(2)}`,
-        `$${(Number(item.quantity || 0) * Number(item.price || 0)).toFixed(2)}`,
-        item.shop || 'Other',
-      ])
-
-      // Generate table
-      autoTable(doc, {
-        startY: logo ? 48 : 46,
-        head: [['Item', 'Category', 'Qty', 'Unit', 'Price', 'Total', 'Shop']],
-        body,
-        theme: 'grid',
-        headStyles: { fillColor: [26, 26, 26] },
-        styles: { fontSize: 8, cellPadding: 1.5, overflow: 'linebreak' },
-        columnStyles: {
-          0: { cellWidth: 60 },
-          1: { cellWidth: 25 },
-        },
-        margin: { top: 50, left: 10, right: 10 },
+      const contentY = drawHeader(doc, {
+        title: 'Bill of Materials',
+        docNumber: `BOM-${new Date().toISOString().split('T')[0]}`,
+        logo,
+        companyName: settings.company_name || 'Your Company',
+        companyLines: [settings.email || user?.email],
       })
 
-      // Summary
-      const finalY = doc.lastAutoTable?.finalY || 100
-      doc.setFontSize(12)
-      const total = items.reduce((s, i) => s + (Number(i.quantity || 0) * Number(i.price || 0)), 0)
-      doc.text(`Grand Total: $${total.toFixed(2)}`, 14, finalY + 10)
+      drawMetaList(doc, contentY, [
+        ['Discipline', discipline || 'General'],
+        ['Generated', formatDate(new Date())],
+      ])
 
+      const tableEnd = drawItemsTable(doc, contentY + 14, {
+        head: ['Item', 'Category', 'Qty', 'Unit', 'Price', 'Total', 'Shop'],
+        body: items.map(item => [
+          item.name?.substring(0, 40) || '',
+          item.category || '',
+          String(item.quantity || 0),
+          item.unit || '',
+          fmt(item.price),
+          fmt(Number(item.quantity || 0) * Number(item.price || 0)),
+          item.shop || 'Other',
+        ]),
+        columnStyles: {
+          0: { cellWidth: 55 },
+          1: { cellWidth: 24 },
+          2: { cellWidth: 13, halign: 'center' },
+          3: { cellWidth: 14, halign: 'center' },
+          4: { cellWidth: 20, halign: 'right' },
+          5: { cellWidth: 22, halign: 'right' },
+          6: { cellWidth: 28 },
+        },
+      })
+
+      const total = items.reduce((s, i) => s + (Number(i.quantity || 0) * Number(i.price || 0)), 0)
+      drawTotals(doc, tableEnd, [
+        { label: 'Grand Total', value: fmt(total), total: true },
+      ])
+
+      drawFooter(doc)
       doc.save(`BOM_${new Date().toISOString().split('T')[0]}.pdf`)
     } catch (error) {
       console.error('PDF Export Error:', error)
