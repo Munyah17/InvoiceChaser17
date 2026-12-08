@@ -193,9 +193,9 @@ export default function LandingPage() {
                     Get Started Free <ArrowIcon />
                   </Button>
                 </Link>
-                <Link to="/request-demo" className="w-full sm:w-auto">
+                <Link to="/demo" className="w-full sm:w-auto">
                   <Button variant="default" size="lg" className="w-full sm:w-auto !rounded-xl font-semibold !px-7 !py-3.5 text-[15px] dark:!bg-white/5 dark:!border-white/10 dark:!text-slate-200">
-                    Request a Demo
+                    Live Demo
                   </Button>
                 </Link>
               </div>
@@ -715,9 +715,9 @@ export default function LandingPage() {
                     Get Started Free <ArrowIcon />
                   </Button>
                 </Link>
-                <Link to="/request-demo" className="w-full sm:w-auto">
+                <Link to="/demo" className="w-full sm:w-auto">
                   <Button variant="ghost" size="lg" className="w-full sm:w-auto !text-white !border-white/30 hover:!bg-white/10 hover:!border-white font-semibold !rounded-xl">
-                    Request a Demo
+                    Live Demo
                   </Button>
                 </Link>
               </div>
@@ -749,7 +749,7 @@ export default function LandingPage() {
             </div>
             {[
               ['Product', [['Features', '#features'], ['How It Works', '#how-it-works'], ['Pricing', '#pricing'], ['API Access', '#features']]],
-              ['Company', [['Request Demo', '/request-demo'], ['Terms', '/terms'], ['Login', '/login'], ['Get Started', '/register']]],
+              ['Company', [['Live Demo', '/demo'], ['Terms', '/terms'], ['Login', '/login'], ['Get Started', '/register']]],
               ['Resources', [['Documentation', '#'], ['Help Center', '#'], ['Status', '#'], ['Privacy', '#']]],
             ].map(([h, links]) => (
               <div key={h}>
@@ -768,7 +768,7 @@ export default function LandingPage() {
             <div className="flex gap-6">
               <Link to="/terms" className="hover:text-white transition-colors">Terms</Link>
               <a href="#" className="hover:text-white transition-colors">Privacy</a>
-              <Link to="/request-demo" className="hover:text-white transition-colors">Contact</Link>
+              <Link to="/demo" className="hover:text-white transition-colors">Live Demo</Link>
             </div>
           </div>
         </div>

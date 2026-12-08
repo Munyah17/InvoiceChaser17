@@ -16,7 +16,6 @@ const PricingPage        = lazy(() => import('./pages/PricingPage'))
 const PaymentSuccessPage = lazy(() => import('./pages/PaymentSuccessPage'))
 const PaymentFailurePage = lazy(() => import('./pages/PaymentFailurePage'))
 const PayInvoicePage     = lazy(() => import('./pages/PayInvoicePage'))
-const RequestDemoPage    = lazy(() => import('./pages/RequestDemoPage'))
 const DemoPage           = lazy(() => import('./demo/DemoPage')) // dev-only demo entry
 const CheckoutPage       = lazy(() => import('./pages/CheckoutPage'))
 const Dashboard          = lazy(() => import('./pages/Dashboard'))
@@ -107,7 +106,8 @@ function App() {
             <Route path="/payment-success" element={<PaymentSuccessPage />} />
             <Route path="/payment-failure" element={<PaymentFailurePage />} />
             <Route path="/pay/:invoiceNumber" element={<PayInvoicePage />} />
-            <Route path="/request-demo" element={<RequestDemoPage />} />
+            {/* Legacy request-demo links now land on the instant live demo */}
+            <Route path="/request-demo" element={<Navigate to="/demo" replace />} />
             {/* Dev-only demo entry — redirects to / in production builds */}
             <Route path="/demo" element={<DemoPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />

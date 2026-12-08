@@ -201,7 +201,7 @@ export default function LoginPage() {
                 </ul>
               </div>
               <div className="relative flex gap-5 text-[13px]">
-                <Link to="/request-demo" className="text-[#b9cdf5] hover:text-white underline underline-offset-2 transition-colors">Request a demo</Link>
+                <Link to="/demo" className="text-[#b9cdf5] hover:text-white underline underline-offset-2 transition-colors">Try the live demo</Link>
                 <Link to="/" className="text-[#b9cdf5] hover:text-white underline underline-offset-2 transition-colors">Back to site</Link>
               </div>
             </div>
