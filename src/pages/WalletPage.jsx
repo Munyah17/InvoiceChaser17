@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../store/useStore'
 import { supabase } from '../lib/supabase'
+import { isDemoActive } from '../demo/session'
+import { DEMO_WALLET } from '../demo/data'
 
 const TOPUP_AMOUNTS = [5, 10, 25, 50, 100]
 
@@ -33,6 +35,13 @@ export default function WalletPage() {
     setLoading(true)
     setTablesMissing(false)
     try {
+      // Demo mode: simulated wallet — no backend calls
+      if (isDemoActive()) {
+        setWallet(DEMO_WALLET.wallet)
+        setTransactions(DEMO_WALLET.transactions)
+        setLoading(false)
+        return
+      }
       let { data: w, error: fetchError } = await supabase
         .from('wallets')
         .select('*')
@@ -86,6 +95,23 @@ export default function WalletPage() {
     if (!amount || amount <= 0) return showToast('Enter a valid amount', 'error')
     if (amount > (wallet?.balance || 0)) return showToast('Insufficient balance', 'error')
     if (amount < 5) return showToast('Minimum withdrawal is $5.00', 'error')
+
+    // Demo mode: apply the withdrawal to the simulated wallet locally
+    if (isDemoActive()) {
+      setWallet(prev => ({ ...prev, balance: prev.balance - amount }))
+      setTransactions(prev => [{
+        id: `demo-wd-${Date.now()}`,
+        amount: -amount,
+        type: 'withdrawal_request',
+        description: withdrawNote || 'Withdrawal request',
+        reference: `WDR-${Date.now()}`,
+        created_at: new Date().toISOString(),
+      }, ...prev])
+      showToast('Withdrawal request submitted (simulated)')
+      setWithdrawAmount('')
+      setWithdrawNote('')
+      return
+    }
 
     try {
       const { error } = await supabase.from('wallet_transactions').insert({

@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import * as api from '../lib/api'
+import { api } from '../lib/dataApi'
+import { clearDemoSession } from '../demo/session'
 import { isPaidPlan, trialDaysLeft } from '../utils/trial'
 
 
@@ -338,6 +339,7 @@ export const useStore = create(
       },
       
       logout: () => {
+        clearDemoSession() // no-op outside demo mode
         localStorage.removeItem('invoice-chaser-storage')
         set({ user: null, session: null, userRole: null, userPlan: 'free', trialEndsAt: null, invoices: [], customers: [], reminders: [], _invoicesTs: 0, _customersTs: 0, _remindersTs: 0, _profileTs: 0 })
       },

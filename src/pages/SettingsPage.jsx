@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useStore } from '../store/useStore'
 import { signOut, supabase } from '../lib/supabase'
+import { isDemoActive } from '../demo/session'
 import { CURRENCIES } from '../utils/currency'
 
 export default function SettingsPage() {
@@ -83,6 +84,10 @@ export default function SettingsPage() {
   const handleChangePassword = async () => {
     if (pwdData.new !== pwdData.confirm) {
       showToast('Passwords do not match', 'error')
+      return
+    }
+    if (isDemoActive()) {
+      showToast('Password change is disabled in demo mode', 'error')
       return
     }
     const { error } = await supabase.auth.updateUser({ password: pwdData.new })

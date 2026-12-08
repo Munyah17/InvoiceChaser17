@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback, useDeferredValue, useRef } from 'reac
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { authFetch } from '../lib/authFetch'
+import { isDemoActive } from '../demo/session'
+import { DEMO_ADMIN } from '../demo/adminData'
 import { useStore } from '../store/useStore'
 import { formatDate } from '../utils/dateFormat'
 
@@ -218,6 +220,10 @@ export default function AdminPage({ mode = 'admin' }) {
 
   useEffect(() => {
     if (mode !== 'console') return
+    if (isDemoActive()) {
+      setPricing(DEMO_ADMIN.pricing)
+      return
+    }
     supabase.from('app_pricing').select('*').order('display_order').then(({ data }) => {
       if (data) setPricing(data)
     })
@@ -234,8 +240,10 @@ export default function AdminPage({ mode = 'admin' }) {
         interval: p.interval,
         active: p.active,
       }))
-      const res = await adminAction({ action: 'update-pricing', pricing: payload })
-      if (res.pricing) setPricing(res.pricing)
+      if (!isDemoActive()) {
+        const res = await adminAction({ action: 'update-pricing', pricing: payload })
+        if (res.pricing) setPricing(res.pricing)
+      }
       setPricingMsg({ type: 'success', text: 'Pricing updated. New prices apply to checkout immediately.' })
     } catch (err) {
       setPricingMsg({ type: 'error', text: err.message || 'Failed to update pricing' })
@@ -254,6 +262,16 @@ export default function AdminPage({ mode = 'admin' }) {
     if (!force && Date.now() - lastFetchedAt.current < 60_000) return
     setLoading(true)
     try {
+      // Demo mode: serve simulated console data — no backend calls
+      if (isDemoActive()) {
+        setMetrics(DEMO_ADMIN.metrics)
+        setUsersList(DEMO_ADMIN.users)
+        setSubsList(DEMO_ADMIN.subs)
+        setClientApiKeys(DEMO_ADMIN.apiKeys)
+        setStaffList(DEMO_ADMIN.staff)
+        lastFetchedAt.current = Date.now()
+        return
+      }
       const now        = new Date()
       const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString()
       const weekStart  = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay()).toISOString()
@@ -327,7 +345,7 @@ export default function AdminPage({ mode = 'admin' }) {
   const handleUpdateUserPlan = async (userId, newPlan) => {
     setSavingUser(userId)
     try {
-      await adminAction({ action: 'update-plan', userId, newPlan })
+      if (!isDemoActive()) await adminAction({ action: 'update-plan', userId, newPlan })
       setUsersList(prev => prev.map(u => u.id === userId ? { ...u, plan: newPlan } : u))
     } catch (err) {
       alert(`Failed to update plan: ${err.message}`)
@@ -340,8 +358,8 @@ export default function AdminPage({ mode = 'admin' }) {
   const handleSuspendUser = async (userId) => {
     if (!confirm('Suspend this user? They will not be able to log in.')) return
     try {
-      await adminAction({ action: 'suspend-user', userId })
-      alert('User suspended.')
+      if (!isDemoActive()) await adminAction({ action: 'suspend-user', userId })
+      alert(isDemoActive() ? 'User suspended (simulated).' : 'User suspended.')
     } catch (err) {
       alert(`Failed to suspend: ${err.message}`)
     }
@@ -360,7 +378,7 @@ export default function AdminPage({ mode = 'admin' }) {
     if (!editModal) return
     setSavingUser(editModal)
     try {
-      await adminAction({
+      if (!isDemoActive()) await adminAction({
         action: 'update-details',
         userId: editModal,
         details: { name: editFormData.name, full_name: editFormData.full_name },
@@ -379,9 +397,9 @@ export default function AdminPage({ mode = 'admin' }) {
     if (!confirm('Delete this user? This action cannot be undone. All user data will be permanently removed.')) return
     setSavingUser(userId)
     try {
-      await adminAction({ action: 'delete-user', userId })
+      if (!isDemoActive()) await adminAction({ action: 'delete-user', userId })
       setUsersList(prev => prev.filter(u => u.id !== userId))
-      alert('User deleted.')
+      alert(isDemoActive() ? 'User deleted (simulated).' : 'User deleted.')
     } catch (err) {
       console.error('Error deleting user:', err)
       alert(`Failed to delete user: ${err.message}`)
@@ -397,6 +415,11 @@ export default function AdminPage({ mode = 'admin' }) {
   const fetchDemoRequests = useCallback(async () => {
     setDemoRequestsLoading(true)
     try {
+      // Demo mode: simulated request list
+      if (isDemoActive()) {
+        setDemoRequests(DEMO_ADMIN.demoRequests)
+        return
+      }
       const res = await authFetch('/api/admin')
       const data = await res.json()
       if (res.ok) setDemoRequests(data.requests || [])
@@ -414,6 +437,20 @@ export default function AdminPage({ mode = 'admin' }) {
   const handleDemoRequestAction = async (id, action, reason = '') => {
     setProcessingDemo(id)
     try {
+      // Demo mode: simulate the approve/reject flow locally
+      if (isDemoActive()) {
+        await new Promise(r => setTimeout(r, 300))
+        setDemoRequests(prev => prev.map(r => r.id === id
+          ? { ...r, status: action === 'reject' ? 'rejected' : 'approved', rejection_reason: reason || null }
+          : r))
+        if (action === 'reject') {
+          setRejectModal(null)
+          setRejectReason('')
+        } else {
+          alert(`Demo account created (simulated) — share these credentials with the requester:\n\nEmail: requester@example.com\nTemporary password: DEMO-${Math.random().toString(36).slice(2, 10)}\nExpires: ${new Date(Date.now() + 48 * 3600e3).toLocaleString()}`)
+        }
+        return
+      }
       // Frontend uses 'approve'/'reject'; the API uses 'approve-demo'/'reject-demo'.
       const apiAction = action === 'reject' ? 'reject-demo' : 'approve-demo'
       const result = await adminAction({
@@ -1173,7 +1210,7 @@ export default function AdminPage({ mode = 'admin' }) {
                             <button
                               onClick={async () => {
                                 if (!confirm(`Revoke "${k.name}"? This will immediately break any integrations using it.`)) return
-                                await supabase.from('api_keys').update({ status: 'revoked' }).eq('id', k.id)
+                                if (!isDemoActive()) await supabase.from('api_keys').update({ status: 'revoked' }).eq('id', k.id)
                                 setClientApiKeys(prev => prev.map(x => x.id === k.id ? { ...x, status: 'revoked' } : x))
                               }}
                               className="text-[10px] text-red-500 hover:underline"
@@ -1240,6 +1277,19 @@ export default function AdminPage({ mode = 'admin' }) {
                   setSavingStaff(true)
                   setStaffMsg(null)
                   try {
+                    // Demo mode: promote against the simulated staff list
+                    if (isDemoActive()) {
+                      const existing = usersList.find(u => u.email === newStaff.email.trim())
+                      if (!existing) {
+                        setStaffMsg({ type: 'error', text: 'No account found with that email. Ask them to register first.' })
+                      } else {
+                        setStaffList(prev => [...prev, { ...existing, role: newStaff.role, full_name: newStaff.name || existing.full_name }])
+                        setUsersList(prev => prev.map(u => u.id === existing.id ? { ...u, role: newStaff.role } : u))
+                        setStaffMsg({ type: 'success', text: `${newStaff.email} promoted to ${newStaff.role} (simulated).` })
+                        setNewStaff({ email: '', name: '', role: 'admin' })
+                      }
+                      return
+                    }
                     // Look up the existing account (admins may read all profiles),
                     // then promote via the service-role /api/admin endpoint —
                     // role changes are super_admin-only and blocked client-side.
@@ -1309,7 +1359,7 @@ export default function AdminPage({ mode = 'admin' }) {
                               <button
                                 onClick={async () => {
                                   try {
-                                    await adminAction({ action: 'update-role', userId: s.id, newRole: 'super_admin' })
+                                    if (!isDemoActive()) await adminAction({ action: 'update-role', userId: s.id, newRole: 'super_admin' })
                                     setStaffList(prev => prev.map(x => x.id === s.id ? { ...x, role: 'super_admin' } : x))
                                   } catch (err) { alert(`Failed: ${err.message}`) }
                                 }}
@@ -1322,8 +1372,13 @@ export default function AdminPage({ mode = 'admin' }) {
                               onClick={async () => {
                                 if (!confirm(`Demote ${s.email} to client? They will lose all staff access.`)) return
                                 try {
-                                  await adminAction({ action: 'update-role', userId: s.id, newRole: 'user' })
-                                  fetchAll(true)
+                                  if (isDemoActive()) {
+                                    setStaffList(prev => prev.filter(x => x.id !== s.id))
+                                    setUsersList(prev => prev.map(u => u.id === s.id ? { ...u, role: 'user' } : u))
+                                  } else {
+                                    await adminAction({ action: 'update-role', userId: s.id, newRole: 'user' })
+                                    fetchAll(true)
+                                  }
                                 } catch (err) { alert(`Failed: ${err.message}`) }
                               }}
                               className="text-[10px] text-red-500 hover:underline"
