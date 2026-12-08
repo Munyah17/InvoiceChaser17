@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import * as api from '../lib/api'
 import { isPaidPlan, trialDaysLeft } from '../utils/trial'
-import { isDemoActive, getDemoSession, getDemoData, clearDemoSession } from '../lib/demo'
+
 
 export const useStore = create(
   persist(
@@ -184,11 +184,6 @@ export const useStore = create(
       
       // Load data from Supabase — 2 min in-memory cache prevents re-fetching on navigation
       loadInvoices: async (userId) => {
-        if (isDemoActive()) {
-          const data = getDemoData().invoices
-          set({ invoices: data, _invoicesTs: Date.now() })
-          return { data, error: null }
-        }
         const { invoices, _invoicesTs } = get()
         if (invoices.length > 0 && Date.now() - _invoicesTs < 120_000) return { data: invoices, error: null }
         set({ loading: true })
@@ -199,11 +194,6 @@ export const useStore = create(
       },
 
       loadCustomers: async (userId) => {
-        if (isDemoActive()) {
-          const data = getDemoData().customers
-          set({ customers: data, _customersTs: Date.now() })
-          return { data, error: null }
-        }
         const { customers, _customersTs } = get()
         if (customers.length > 0 && Date.now() - _customersTs < 120_000) return { data: customers, error: null }
         set({ loading: true })
@@ -214,11 +204,6 @@ export const useStore = create(
       },
 
       loadReminders: async (userId) => {
-        if (isDemoActive()) {
-          const data = getDemoData().reminders
-          set({ reminders: data, _remindersTs: Date.now() })
-          return { data, error: null }
-        }
         const { reminders, _remindersTs } = get()
         if (reminders.length > 0 && Date.now() - _remindersTs < 120_000) return { data: reminders, error: null }
         set({ loading: true })
@@ -229,14 +214,6 @@ export const useStore = create(
       },
 
       loadProfile: async (userId) => {
-        if (isDemoActive()) {
-          const data = { ...getDemoData().profile, email: getDemoSession()?.user?.email || getDemoData().profile.email }
-          set({
-            settings: { full_name: data.full_name || '', company_name: data.company_name || '', email: data.email || '', default_currency: data.default_currency || 'USD' },
-            _profileTs: Date.now(),
-          })
-          return { data, error: null }
-        }
         const { _profileTs, settings } = get()
         if (settings.full_name && Date.now() - _profileTs < 120_000) return { data: settings, error: null }
         const { data, error } = await api.getProfile(userId)
@@ -251,12 +228,6 @@ export const useStore = create(
       
       // Invoice operations with Supabase
       addInvoice: async (invoice) => {
-        // TODO(remove-demo-users): local-only mutation in demo mode
-        if (isDemoActive()) {
-          const data = { id: crypto.randomUUID(), created_at: new Date().toISOString(), status: 'draft', ...invoice }
-          set((state) => ({ invoices: [data, ...state.invoices] }))
-          return { data, error: null }
-        }
         set({ loading: true })
         const { data, error } = await api.createInvoice(invoice)
         if (!error && data) {
@@ -267,15 +238,6 @@ export const useStore = create(
       },
 
       updateInvoice: async (id, updates) => {
-        // TODO(remove-demo-users): local-only mutation in demo mode
-        if (isDemoActive()) {
-          let data = null
-          set((state) => {
-            data = state.invoices.find((inv) => inv.id === id) ? { ...state.invoices.find((inv) => inv.id === id), ...updates } : null
-            return { invoices: state.invoices.map((inv) => inv.id === id ? { ...inv, ...updates } : inv) }
-          })
-          return { data, error: data ? null : { message: 'Not found' } }
-        }
         set({ loading: true })
         const { data, error } = await api.updateInvoice(id, updates)
         if (!error && data) {
@@ -288,11 +250,6 @@ export const useStore = create(
       },
 
       deleteInvoice: async (id) => {
-        // TODO(remove-demo-users): local-only mutation in demo mode
-        if (isDemoActive()) {
-          set((state) => ({ invoices: state.invoices.filter((inv) => inv.id !== id) }))
-          return { error: null }
-        }
         set({ loading: true })
         const { error } = await api.deleteInvoice(id)
         if (!error) {
@@ -306,12 +263,6 @@ export const useStore = create(
       
       // Customer operations with Supabase
       addCustomer: async (customer) => {
-        // TODO(remove-demo-users): local-only mutation in demo mode
-        if (isDemoActive()) {
-          const data = { id: crypto.randomUUID(), created_at: new Date().toISOString(), ...customer }
-          set((state) => ({ customers: [...state.customers, data] }))
-          return { data, error: null }
-        }
         set({ loading: true })
         const { data, error } = await api.createCustomer(customer)
         if (!error && data) {
@@ -322,15 +273,6 @@ export const useStore = create(
       },
 
       updateCustomer: async (id, updates) => {
-        // TODO(remove-demo-users): local-only mutation in demo mode
-        if (isDemoActive()) {
-          let data = null
-          set((state) => {
-            data = state.customers.find((c) => c.id === id) ? { ...state.customers.find((c) => c.id === id), ...updates } : null
-            return { customers: state.customers.map((c) => c.id === id ? { ...c, ...updates } : c) }
-          })
-          return { data, error: data ? null : { message: 'Not found' } }
-        }
         set({ loading: true })
         const { data, error } = await api.updateCustomer(id, updates)
         if (!error && data) {
@@ -343,11 +285,6 @@ export const useStore = create(
       },
 
       deleteCustomer: async (id) => {
-        // TODO(remove-demo-users): local-only mutation in demo mode
-        if (isDemoActive()) {
-          set((state) => ({ customers: state.customers.filter((c) => c.id !== id) }))
-          return { error: null }
-        }
         set({ loading: true })
         const { error } = await api.deleteCustomer(id)
         if (!error) {
@@ -361,19 +298,6 @@ export const useStore = create(
       
       // Reminder operations
       addReminder: async (reminder) => {
-        // TODO(remove-demo-users): local-only mutation in demo mode
-        if (isDemoActive()) {
-          const inv = get().invoices.find((i) => i.id === reminder.invoice_id)
-          const data = {
-            id: crypto.randomUUID(),
-            status: 'scheduled',
-            sent_at: null,
-            invoices: inv ? { invoice_number: inv.invoice_number, customer_name: inv.customer_name, customer_email: inv.customer_email, amount: inv.amount, due_date: inv.due_date } : null,
-            ...reminder,
-          }
-          set((state) => ({ reminders: [...state.reminders, data] }))
-          return { data, error: null }
-        }
         set({ loading: true })
         const { data, error } = await api.createReminder(reminder)
         if (!error && data) {
@@ -384,15 +308,6 @@ export const useStore = create(
       },
 
       updateReminder: async (id, updates) => {
-        // TODO(remove-demo-users): local-only mutation in demo mode
-        if (isDemoActive()) {
-          let data = null
-          set((state) => {
-            data = state.reminders.find((r) => r.id === id) ? { ...state.reminders.find((r) => r.id === id), ...updates } : null
-            return { reminders: state.reminders.map((r) => r.id === id ? { ...r, ...updates } : r) }
-          })
-          return { data, error: data ? null : { message: 'Not found' } }
-        }
         set({ loading: true })
         const { data, error } = await api.updateReminder(id, updates)
         if (!error && data) {
@@ -406,19 +321,6 @@ export const useStore = create(
       
       // Profile operations
       updateProfile: async (userId, updates) => {
-        // TODO(remove-demo-users): local-only mutation in demo mode
-        if (isDemoActive()) {
-          const data = { ...(getDemoData().profile), ...updates }
-          set({
-            settings: {
-              full_name: data.full_name || '',
-              company_name: data.company_name || '',
-              email: data.email || '',
-              default_currency: data.default_currency || 'USD',
-            }
-          })
-          return { data, error: null }
-        }
         set({ loading: true })
         const { data, error } = await api.updateProfile(userId, updates)
         if (!error && data) {
@@ -436,19 +338,11 @@ export const useStore = create(
       },
       
       logout: () => {
-        clearDemoSession() // TODO(remove-demo-users)
         localStorage.removeItem('invoice-chaser-storage')
-        try { sessionStorage.removeItem('sb-demo-auth') } catch { /* ignore */ }
         set({ user: null, session: null, userRole: null, userPlan: 'free', trialEndsAt: null, invoices: [], customers: [], reminders: [], _invoicesTs: 0, _customersTs: 0, _remindersTs: 0, _profileTs: 0 })
       },
       
       loadRole: async () => {
-        // TODO(remove-demo-users): demo session returns seeded role/plan, no backend
-        if (isDemoActive()) {
-          const demo = getDemoSession()
-          set({ userRole: demo.role, userPlan: demo.plan, trialEndsAt: null })
-          return demo.role
-        }
         try {
           const { role, plan, trialEndsAt } = await api.getUserRole(get().user)
           set({ userRole: role, userPlan: plan || 'free', trialEndsAt: trialEndsAt || null })

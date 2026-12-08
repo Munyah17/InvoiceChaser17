@@ -32,8 +32,9 @@ export default function CustomersPage() {
 
     customers.forEach(c => {
       if (!mergedCustomers[c.email]) {
-        mergedCustomers[c.email] = { name: c.name, email: c.email, company: c.company || c.name, count: 0, total: 0 }
+        mergedCustomers[c.email] = { id: c.id, name: c.name, email: c.email, company: c.company || c.name, count: 0, total: 0 }
       } else {
+        mergedCustomers[c.email].id = c.id
         mergedCustomers[c.email].company = c.company || mergedCustomers[c.email].company
       }
     })
@@ -84,9 +85,9 @@ export default function CustomersPage() {
   const handleDeleteCustomer = async (customerId) => {
     if (confirm('Remove customer record?')) {
       const { error } = await deleteCustomer(customerId)
-      if (!error) {
-        setToast({ message: 'Customer removed', type: 'success' })
-      }
+      setToast(error
+        ? { message: 'Failed to remove customer', type: 'error' }
+        : { message: 'Customer removed', type: 'success' })
     }
   }
 
@@ -148,7 +149,7 @@ export default function CustomersPage() {
                   </td>
                   <td className="px-4 py-3 text-xs font-medium text-neutral-900 dark:text-white">{fmt(customer.total)}</td>
                   <td className="px-4 py-3">
-                    <button onClick={() => handleDeleteCustomer(customer.id || customer.email)} className="inline-flex items-center p-1 rounded text-neutral-400 hover:text-red-500 transition-colors">
+                    <button onClick={() => customer.id && handleDeleteCustomer(customer.id)} disabled={!customer.id} title={customer.id ? 'Remove customer' : 'Derived from invoices — nothing to delete'} className="inline-flex items-center p-1 rounded text-neutral-400 hover:text-red-500 transition-colors disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:text-neutral-400">
                       <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 stroke-current fill-none stroke-2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>
                     </button>
                   </td>
