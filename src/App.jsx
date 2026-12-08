@@ -54,7 +54,14 @@ function App() {
   const { setUser, setSession, loadRole } = useStore()
 
   useEffect(() => {
-    const ensureUserRecord = async (user) => {
+    const ensureUserRecord = async (user, { checkFirst = false } = {}) => {
+      if (checkFirst) {
+        const { count } = await supabase
+          .from('users')
+          .select('id', { count: 'exact', head: true })
+          .eq('id', user.id)
+        if (count) return
+      }
       await supabase.from('users').upsert(
         { id: user.id, email: user.email },
         { onConflict: 'id', ignoreDuplicates: true }
@@ -64,7 +71,7 @@ function App() {
     const restoreSession = async () => {
       const { data: { session } } = await supabase.auth.getSession()
       if (session) {
-        await ensureUserRecord(session.user)
+        await ensureUserRecord(session.user, { checkFirst: true })
         setUser(session.user)
         setSession(session)
         await loadRole()

@@ -3,8 +3,8 @@ import { resolveRole } from '../utils/rbac'
 
 // Role resolution — prefers profiles.role, falls back to users.is_admin
 // Returns { role, plan } so callers can set both in one fetch
-export const getUserRole = async () => {
-  const { data: { user } } = await supabase.auth.getUser()
+export const getUserRole = async (authUser) => {
+  const user = authUser ?? (await supabase.auth.getUser()).data.user
   if (!user) return { role: null, plan: 'free' }
 
   const { data: profileData } = await supabase
@@ -91,7 +91,7 @@ export const deleteInvoice = async (id) => {
 export const getInvoiceById = async (id) => {
   const { data, error } = await supabase
     .from('invoices')
-    .select('*')
+    .select('id, user_id, customer_id, invoice_number, customer_name, customer_email, amount, currency, status, due_date, description, notes, payment_link, payment_link_expires_at, created_at, updated_at')
     .eq('id', id)
     .single()
   return { data, error }
@@ -138,7 +138,7 @@ export const deleteCustomer = async (id) => {
 export const getCustomerByEmail = async (userId, email) => {
   const { data, error } = await supabase
     .from('customers')
-    .select('*')
+    .select('id, name, email, company, phone, address, created_at')
     .eq('user_id', userId)
     .eq('email', email)
     .single()
@@ -171,7 +171,7 @@ export const updateReminder = async (id, updates) => {
     .update(updates)
     .eq('id', id)
     .select(`
-      *,
+      id, type, status, scheduled_at, sent_at, invoice_id,
       invoices (
         invoice_number,
         customer_name,
@@ -187,7 +187,7 @@ export const updateReminder = async (id, updates) => {
 export const getRemindersByInvoice = async (invoiceId) => {
   const { data, error } = await supabase
     .from('reminders')
-    .select('*')
+    .select('id, type, status, scheduled_at, sent_at, invoice_id')
     .eq('invoice_id', invoiceId)
     .order('scheduled_at', { ascending: true })
   return { data, error }
@@ -198,7 +198,7 @@ export const getPayments = async (userId) => {
   const { data, error } = await supabase
     .from('payments')
     .select(`
-      *,
+      id, invoice_id, amount, payment_method, payment_date, transaction_id, status, created_at,
       invoices!inner (
         invoice_number,
         amount,
@@ -233,7 +233,7 @@ export const updatePayment = async (id, updates) => {
 export const getSubscription = async (userId) => {
   const { data, error } = await supabase
     .from('subscriptions')
-    .select('*')
+    .select('id, plan, status, current_period_end, created_at')
     .eq('user_id', userId)
     .order('created_at', { ascending: false })
     .limit(1)
@@ -264,7 +264,7 @@ export const updateSubscription = async (id, updates) => {
 export const getEmailTemplates = async (userId) => {
   const { data, error } = await supabase
     .from('email_templates')
-    .select('*')
+    .select('id, template_key, subject, body, created_at, updated_at')
     .eq('user_id', userId)
   return { data, error }
 }

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useDeferredValue, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { authFetch } from '../lib/authFetch'
@@ -247,7 +247,11 @@ export default function AdminPage({ mode = 'admin' }) {
   const [announcement, setAnnouncement] = useState('')
   const [announcementSent, setAnnouncementSent] = useState(false)
 
-  const fetchAll = useCallback(async () => {
+  const lastFetchedAt = useRef(0)
+  const fetchAll = useCallback(async (force = false) => {
+    // Skip re-fetch on remount/tab-switch when data is fresh (< 60s); manual
+    // Refresh and post-mutation calls pass force=true to bypass.
+    if (!force && Date.now() - lastFetchedAt.current < 60_000) return
     setLoading(true)
     try {
       const now        = new Date()
@@ -310,6 +314,7 @@ export default function AdminPage({ mode = 'admin' }) {
         .in('role', ['admin', 'super_admin'])
         .order('created_at', { ascending: true })
       setStaffList(staff || [])
+      lastFetchedAt.current = Date.now()
     } catch (err) {
       console.error('Admin fetch error:', err)
     } finally {
@@ -442,10 +447,11 @@ export default function AdminPage({ mode = 'admin' }) {
 
   const fmt = (n) => `$${Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
+  const deferredSearch = useDeferredValue(searchQuery)
   const filteredUsers = usersList.filter(u =>
-    !searchQuery ||
-    (u.email || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-    (u.full_name || u.name || '').toLowerCase().includes(searchQuery.toLowerCase())
+    !deferredSearch ||
+    (u.email || '').toLowerCase().includes(deferredSearch.toLowerCase()) ||
+    (u.full_name || u.name || '').toLowerCase().includes(deferredSearch.toLowerCase())
   )
 
   // ── Admin Portal ─────────────────────────────────────────────────────────
@@ -503,7 +509,7 @@ export default function AdminPage({ mode = 'admin' }) {
             <span className="text-[10px] font-medium text-emerald-700 dark:text-emerald-400">Live</span>
           </div>
           <button
-            onClick={fetchAll}
+            onClick={() => fetchAll(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800"
           >
             <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 stroke-current fill-none stroke-2">
@@ -1251,7 +1257,7 @@ export default function AdminPage({ mode = 'admin' }) {
                       await adminAction({ action: 'update-role', userId: existing.id, newRole: newStaff.role })
                       setStaffMsg({ type: 'success', text: `${newStaff.email} promoted to ${newStaff.role}.` })
                       setNewStaff({ email: '', name: '', role: 'admin' })
-                      fetchAll()
+                      fetchAll(true)
                     }
                   } catch (err) { setStaffMsg({ type: 'error', text: err.message || 'Something went wrong.' }) }
                   finally { setSavingStaff(false) }
@@ -1317,7 +1323,7 @@ export default function AdminPage({ mode = 'admin' }) {
                                 if (!confirm(`Demote ${s.email} to client? They will lose all staff access.`)) return
                                 try {
                                   await adminAction({ action: 'update-role', userId: s.id, newRole: 'user' })
-                                  fetchAll()
+                                  fetchAll(true)
                                 } catch (err) { alert(`Failed: ${err.message}`) }
                               }}
                               className="text-[10px] text-red-500 hover:underline"

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useStore } from '../store/useStore'
 import Button from '../components/Button'
 import Modal from '../components/Modal'
@@ -20,28 +20,31 @@ export default function CustomersPage() {
   }, [user?.id])
 
   // Merge customers with invoice data
-  const mergedCustomers = {}
-  invoices.forEach(inv => {
-    if (!mergedCustomers[inv.customer_email]) {
-      mergedCustomers[inv.customer_email] = { name: inv.customer_name, email: inv.customer_email, company: inv.customer_name, count: 0, total: 0 }
-    }
-    mergedCustomers[inv.customer_email].count++
-    mergedCustomers[inv.customer_email].total += parseFloat(inv.amount || 0)
-  })
+  const customerList = useMemo(() => {
+    const mergedCustomers = {}
+    invoices.forEach(inv => {
+      if (!mergedCustomers[inv.customer_email]) {
+        mergedCustomers[inv.customer_email] = { name: inv.customer_name, email: inv.customer_email, company: inv.customer_name, count: 0, total: 0 }
+      }
+      mergedCustomers[inv.customer_email].count++
+      mergedCustomers[inv.customer_email].total += parseFloat(inv.amount || 0)
+    })
 
-  customers.forEach(c => {
-    if (!mergedCustomers[c.email]) {
-      mergedCustomers[c.email] = { name: c.name, email: c.email, company: c.company || c.name, count: 0, total: 0 }
-    } else {
-      mergedCustomers[c.email].company = c.company || mergedCustomers[c.email].company
-    }
-  })
+    customers.forEach(c => {
+      if (!mergedCustomers[c.email]) {
+        mergedCustomers[c.email] = { name: c.name, email: c.email, company: c.company || c.name, count: 0, total: 0 }
+      } else {
+        mergedCustomers[c.email].company = c.company || mergedCustomers[c.email].company
+      }
+    })
 
-  const customerList = Object.values(mergedCustomers).filter(c =>
-    c.name.toLowerCase().includes(search.toLowerCase()) ||
-    c.email.toLowerCase().includes(search.toLowerCase()) ||
-    (c.company || '').toLowerCase().includes(search.toLowerCase())
-  )
+    const q = search.toLowerCase()
+    return Object.values(mergedCustomers).filter(c =>
+      c.name.toLowerCase().includes(q) ||
+      c.email.toLowerCase().includes(q) ||
+      (c.company || '').toLowerCase().includes(q)
+    )
+  }, [invoices, customers, search])
 
   const fmt = (n) => formatCurrency(n, settings.default_currency || 'USD')
 

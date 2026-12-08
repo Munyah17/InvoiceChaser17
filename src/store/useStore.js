@@ -450,7 +450,7 @@ export const useStore = create(
           return demo.role
         }
         try {
-          const { role, plan, trialEndsAt } = await api.getUserRole()
+          const { role, plan, trialEndsAt } = await api.getUserRole(get().user)
           set({ userRole: role, userPlan: plan || 'free', trialEndsAt: trialEndsAt || null })
           return role
         } catch (e) {
