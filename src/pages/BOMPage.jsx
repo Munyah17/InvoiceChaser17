@@ -321,7 +321,7 @@ export default function BOMPage() {
           <h3 className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">Add Custom Material</h3>
           <span className="text-[10px] text-neutral-400">Type in any material not in the database</span>
         </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-7 gap-2">
           <input type="text" placeholder="Material name *" value={customForm.name}
             onChange={e => setCustomForm(f => ({...f, name: e.target.value}))}
             className="col-span-2 px-3 py-2 text-xs border border-neutral-200 dark:border-neutral-700 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-white outline-none placeholder:text-neutral-400" />
@@ -334,31 +334,31 @@ export default function BOMPage() {
               className="w-16 px-2 py-2 text-xs border border-neutral-200 dark:border-neutral-700 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-white outline-none" />
             <input type="text" placeholder="Unit" value={customForm.unit}
               onChange={e => setCustomForm(f => ({...f, unit: e.target.value}))}
-              className="flex-1 px-2 py-2 text-xs border border-neutral-200 dark:border-neutral-700 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-white outline-none" />
+              className="flex-1 min-w-0 px-2 py-2 text-xs border border-neutral-200 dark:border-neutral-700 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-white outline-none" />
           </div>
           <input type="number" placeholder="Price ($)" min="0" step="0.01" value={customForm.price}
             onChange={e => setCustomForm(f => ({...f, price: e.target.value}))}
             className="px-3 py-2 text-xs border border-neutral-200 dark:border-neutral-700 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-white outline-none placeholder:text-neutral-400" />
-          <div className="flex gap-1">
+          <div className="min-w-0">
             {!ZIMBABWE_SHOPS.slice(0, -1).includes(customForm.shop) ? (
               <input type="text" placeholder="Shop name" value={customShopInput}
                 onChange={e => setCustomShopInput(e.target.value)}
                 onBlur={() => { if (!customShopInput.trim()) setCustomForm(f => ({...f, shop: 'Other'})) }}
-                className="flex-1 px-2 py-2 text-xs border border-neutral-200 dark:border-neutral-700 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-white outline-none placeholder:text-neutral-400" />
+                className="w-full px-2 py-2 text-xs border border-neutral-200 dark:border-neutral-700 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-white outline-none placeholder:text-neutral-400" />
             ) : (
               <select value={customForm.shop} onChange={e => {
                 if (e.target.value === '__custom__') { setCustomForm(f => ({...f, shop: ''})); setCustomShopInput('') }
                 else setCustomForm(f => ({...f, shop: e.target.value}))
-              }} className="flex-1 px-2 py-2 text-[10px] border border-neutral-200 dark:border-neutral-700 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-white outline-none">
+              }} className="w-full px-2 py-2 text-xs border border-neutral-200 dark:border-neutral-700 rounded-lg bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-white outline-none">
                 {ZIMBABWE_SHOPS.map(s => <option key={s} value={s}>{s}</option>)}
                 <option value="__custom__">Type custom…</option>
               </select>
             )}
-            <button onClick={handleSubmitCustom} disabled={!customForm.name.trim()}
-              className="px-3 py-2 bg-gradient-to-r from-brand-700 to-brand-600 text-white text-xs font-semibold rounded-lg hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap">
-              + Add
-            </button>
           </div>
+          <button onClick={handleSubmitCustom} disabled={!customForm.name.trim()}
+            className="px-4 py-2 bg-gradient-to-r from-brand-700 to-brand-600 text-white text-xs font-semibold rounded-lg hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed whitespace-nowrap">
+            + Add
+          </button>
         </div>
       </div>
 
