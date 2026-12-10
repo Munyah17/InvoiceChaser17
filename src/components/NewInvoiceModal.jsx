@@ -17,6 +17,7 @@ export default function NewInvoiceModal({ isOpen, onClose, onSubmit, defaultCurr
     desc: '',
     notes: '',
   })
+  const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
     if (isOpen) {
@@ -36,18 +37,23 @@ export default function NewInvoiceModal({ isOpen, onClose, onSubmit, defaultCurr
     }
   }, [isOpen, defaultCurrency])
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    
+
     if (!formData.cust || !formData.email || !formData.amt || !formData.due) {
       alert('Please fill in all required fields')
       return
     }
 
-    onSubmit({
-      ...formData,
-      amt: parseFloat(formData.amt),
-    })
+    setSubmitting(true)
+    try {
+      await onSubmit({
+        ...formData,
+        amt: parseFloat(formData.amt),
+      })
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   if (!isOpen) return null
@@ -160,8 +166,13 @@ export default function NewInvoiceModal({ isOpen, onClose, onSubmit, defaultCurr
           </div>
           <div className="flex gap-2 justify-end pt-2">
             <button type="button" onClick={onClose} className="px-4 py-2 rounded-lg text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">Cancel</button>
-            <button type="submit" className="px-4 py-2 rounded-lg text-xs font-medium bg-gradient-to-r from-brand-700 to-brand-600 text-white hover:opacity-90 transition-opacity">
-              Create Invoice
+            <button type="submit" disabled={submitting} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-medium bg-gradient-to-r from-brand-700 to-brand-600 text-white hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed">
+              {submitting && (
+                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 animate-spin-fast" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                  <path d="M21 12a9 9 0 11-6.2-8.56" />
+                </svg>
+              )}
+              {submitting ? 'Creating…' : 'Create Invoice'}
             </button>
           </div>
         </form>

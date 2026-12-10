@@ -21,6 +21,79 @@ body {
   overscroll-behavior-y: none;
   overscroll-behavior-x: none;
   position: relative;
+  transition: background-color .3s ease, color .3s ease;
+}
+
+/* ── Interaction layer ────────────────────────────────────────── */
+button:not(:disabled),
+[role="button"]:not(:disabled),
+select:not(:disabled),
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled) {
+  cursor: pointer;
+}
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+
+/* Every raw <input>/<select>/<textarea> across the app gets the same
+   branded focus treatment — pages style borders via classes, so this
+   only adds the ring + transition, never overrides layout. */
+input, select, textarea {
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: #1d5bf0 !important;
+  box-shadow: 0 0 0 3px rgba(29, 91, 240, .18);
+}
+.dark input:focus-visible,
+.dark select:focus-visible,
+.dark textarea:focus-visible {
+  box-shadow: 0 0 0 3px rgba(59, 123, 255, .28);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #3b7bff;
+  outline-offset: 2px;
+}
+
+/* Tap feedback for anything interactive that isn't the Button component */
+.tap-press {
+  transition: transform .12s ease;
+}
+.tap-press:active {
+  transform: scale(.97);
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.animate-slide-in-right {
+  animation: slideInRight .22s cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.94) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-pop-in {
+  animation: popIn .2s cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-fast {
+  animation: spin .7s linear infinite;
 }
 
 .dark body {

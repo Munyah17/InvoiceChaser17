@@ -10,7 +10,7 @@ export default function Toast({ message, type = 'success', onClose }) {
 
   return (
     <div
-      className={`fixed top-[18px] right-[18px] ${bgColor} text-white px-[18px_11px] py-[11px_18px] rounded-lg text-sm font-medium z-[999] flex items-center gap-2.5 animate-fade-in shadow-lg`}
+      className={`fixed top-[18px] right-[18px] ${bgColor} text-white px-[18px_11px] py-[11px_18px] rounded-lg text-sm font-medium z-[999] flex items-center gap-2.5 animate-slide-in-right shadow-lg`}
     >
       <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 stroke-current fill-none stroke-[2.5]">
         {type === 'success' ? (

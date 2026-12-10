@@ -1,5 +1,5 @@
-export default function Button({ variant = 'default', size = 'default', children, className = '', ...props }) {
-  const baseStyles = 'inline-flex items-center gap-2 font-medium cursor-pointer border transition-all duration-200 font-sans active:scale-[0.98] rounded-[11px]'
+export default function Button({ variant = 'default', size = 'default', loading = false, disabled, children, className = '', ...props }) {
+  const baseStyles = 'inline-flex items-center justify-center gap-2 font-medium cursor-pointer border transition-all duration-200 font-sans active:scale-[0.98] rounded-[11px] disabled:opacity-60 disabled:pointer-events-none disabled:active:scale-100'
 
   const variants = {
     default: 'bg-white border-[#e6ebf2] text-slate-900 hover:bg-[#f8fafc] hover:border-[#d3e0f5] shadow-[0_1px_4px_rgba(15,23,42,.05)]',
@@ -17,8 +17,14 @@ export default function Button({ variant = 'default', size = 'default', children
   return (
     <button
       className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
+      disabled={disabled || loading}
       {...props}
     >
+      {loading && (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 animate-spin-fast flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+          <path d="M21 12a9 9 0 11-6.2-8.56" />
+        </svg>
+      )}
       {children}
     </button>
   )

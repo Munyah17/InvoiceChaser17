@@ -30,6 +30,7 @@ export default function SettingsPage() {
     { device: 'Chrome on Windows', location: 'Harare, ZW', current: true },
   ])
   const [toast, setToast] = useState(null)
+  const [savingProfile, setSavingProfile] = useState(false)
 
   useEffect(() => {
     if (user) {
@@ -53,14 +54,19 @@ export default function SettingsPage() {
   }
 
   const handleSaveProfile = async () => {
-    const { error } = await updateProfile(user.id, {
-      full_name: formData.full_name,
-      company_name: formData.company_name,
-      phone: formData.phone,
-      default_currency: formData.default_currency,
-    })
-    if (error) showToast('Failed to save profile', 'error')
-    else showToast('Profile saved')
+    setSavingProfile(true)
+    try {
+      const { error } = await updateProfile(user.id, {
+        full_name: formData.full_name,
+        company_name: formData.company_name,
+        phone: formData.phone,
+        default_currency: formData.default_currency,
+      })
+      if (error) showToast('Failed to save profile', 'error')
+      else showToast('Profile saved')
+    } finally {
+      setSavingProfile(false)
+    }
   }
 
   const handleSavePrefs = () => {
@@ -154,7 +160,10 @@ export default function SettingsPage() {
               </div>
             </div>
             <div className="flex justify-end mt-4">
-              <button onClick={handleSaveProfile} className="px-4 py-2 bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg text-xs font-medium hover:opacity-90 transition-opacity">Save Changes</button>
+              <button onClick={handleSaveProfile} disabled={savingProfile} className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-brand-700 to-brand-600 text-white rounded-lg text-xs font-medium hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed">
+                {savingProfile && <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 animate-spin-fast" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M21 12a9 9 0 11-6.2-8.56" /></svg>}
+                {savingProfile ? 'Saving…' : 'Save Changes'}
+              </button>
             </div>
           </div>
 
