@@ -65,10 +65,10 @@ export default function LoginPage() {
     setLoading(false)
   }
 
-  const inputCls = 'w-full px-4 py-3 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-[14px] focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 transition-all'
+  const inputCls = 'w-full px-4 py-3.5 sm:py-3 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-base sm:text-[14px] focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 transition-all'
 
   return (
-    <div className="relative min-h-screen bg-[#f7f9fc] dark:bg-[#060a13] flex items-center justify-center p-6 overflow-hidden">
+    <div className="relative min-h-dvh bg-[#f7f9fc] dark:bg-[#0a1730] flex items-center justify-center p-4 sm:p-6 overflow-hidden">
       {/* ambient background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-brand-500/15 dark:bg-brand-600/20 blur-[120px] animate-drift" />
@@ -76,7 +76,7 @@ export default function LoginPage() {
       </div>
 
       <div className="relative w-full max-w-5xl">
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex justify-between items-center mb-5 sm:mb-8">
           <Logo />
           <button
             onClick={toggleTheme}
@@ -96,20 +96,20 @@ export default function LoginPage() {
           <div>
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors mb-6"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-brand-700 dark:hover:text-brand-300 transition-colors mb-4 sm:mb-6"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
                 <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
               </svg>
               Back to Homepage
             </Link>
-            <div className="mb-7">
-              <h1 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.02em]">Welcome back</h1>
-              <p className="text-slate-500 dark:text-slate-400 mt-2">Sign in to pick up right where you left off.</p>
+            <div className="mb-5 sm:mb-7">
+              <h1 className="font-display font-bold text-2xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.02em]">Welcome back</h1>
+              <p className="text-slate-500 dark:text-slate-400 mt-2 text-sm sm:text-base">Sign in to pick up right where you left off.</p>
             </div>
 
-            <div className="bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 backdrop-blur-xl rounded-3xl p-7 sm:p-8 shadow-[0_20px_50px_rgba(13,42,110,.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,.4)]">
-              <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 backdrop-blur-xl rounded-3xl p-5 sm:p-8 shadow-[0_20px_50px_rgba(13,42,110,.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,.4)]">
+              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
                 <div>
                   <label className="block text-[13px] font-medium text-slate-600 dark:text-slate-300 mb-2">Email</label>
                   <input
@@ -163,7 +163,7 @@ export default function LoginPage() {
                 </Button>
               </form>
 
-              <div className="mt-6 pt-6 border-t border-slate-100 dark:border-white/10 text-center">
+              <div className="mt-5 pt-5 sm:mt-6 sm:pt-6 border-t border-slate-100 dark:border-white/10 text-center">
                 <p className="text-[13px] text-slate-500 dark:text-slate-400">
                   New to InvoiceChaser?{' '}
                   <Link to={redirectUrl ? `/register?redirect=${encodeURIComponent(redirectUrl)}` : '/register'} className="font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 hover:underline">

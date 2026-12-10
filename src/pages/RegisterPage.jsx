@@ -198,12 +198,12 @@ export default function RegisterPage() {
     }
   }
 
-  const inputCls = 'w-full px-4 py-3 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-[14px] focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 transition-all'
+  const inputCls = 'w-full px-4 py-3.5 sm:py-3 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-base sm:text-[14px] focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500 transition-all'
 
   // Enterprise request submitted state
   if (submitted) {
     return (
-      <div className="relative min-h-screen bg-[#f7f9fc] dark:bg-[#060a13] flex items-center justify-center p-6 overflow-hidden">
+      <div className="relative min-h-dvh bg-[#f7f9fc] dark:bg-[#0a1730] flex items-center justify-center p-4 sm:p-6 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-brand-500/15 dark:bg-brand-600/20 blur-[120px]" />
           <div className="absolute -bottom-40 -right-40 w-[520px] h-[520px] rounded-full bg-indigo-400/15 dark:bg-indigo-500/15 blur-[120px]" />
@@ -243,7 +243,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#f7f9fc] dark:bg-[#060a13] py-12 px-4 overflow-hidden">
+    <div className="relative min-h-dvh bg-[#f7f9fc] dark:bg-[#0a1730] py-8 sm:py-12 px-4 overflow-hidden">
       {/* ambient background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-brand-500/15 dark:bg-brand-600/20 blur-[120px] animate-drift" />
@@ -266,21 +266,21 @@ export default function RegisterPage() {
           </button>
         </div>
 
-        <Reveal className="text-center mb-10">
-          <h1 className="font-display font-bold text-3xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.02em] mb-3">Create your account</h1>
-          <p className="text-slate-500 dark:text-slate-400">Pick a plan, fill in your details, and start your 14 days of full access.</p>
+        <Reveal className="text-center mb-7 sm:mb-10">
+          <h1 className="font-display font-bold text-2xl sm:text-4xl text-slate-900 dark:text-white tracking-[-0.02em] mb-3">Create your account</h1>
+          <p className="text-slate-500 dark:text-slate-400 text-sm sm:text-base">Pick a plan, fill in your details, and start your 14 days of full access.</p>
         </Reveal>
 
         {/* Plan Selection */}
-        <Reveal delay={80} className="mb-8">
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3.5">
+        <Reveal delay={80} className="mb-6 sm:mb-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-3.5">
             {PLANS.map((plan) => {
               const active = selectedPlan === plan.id
               return (
                 <button
                   key={plan.id}
                   onClick={() => handlePlanSelect(plan.id)}
-                  className={`relative text-left p-5 rounded-2xl border-2 transition-all duration-200 min-h-[132px] flex flex-col ${
+                  className={`relative text-left p-4 sm:p-5 rounded-2xl border-2 transition-all duration-200 sm:min-h-[132px] flex flex-col ${
                     active
                       ? 'border-brand-600 bg-brand-50 dark:bg-brand-500/10 shadow-[0_8px_24px_rgba(29,91,240,.15)] dark:shadow-[0_8px_24px_rgba(29,91,240,.25)]'
                       : 'border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] backdrop-blur hover:border-brand-400 dark:hover:border-brand-400/50'
@@ -317,8 +317,8 @@ export default function RegisterPage() {
 
         {/* Account Form */}
         <Reveal delay={160}>
-          <div className="bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 backdrop-blur-xl rounded-3xl p-7 sm:p-10 shadow-[0_20px_50px_rgba(13,42,110,.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,.4)] max-w-xl mx-auto">
-            <form onSubmit={handleSubmit} className="space-y-5">
+          <div className="bg-white/80 dark:bg-white/[0.04] border border-slate-200/80 dark:border-white/10 backdrop-blur-xl rounded-3xl p-5 sm:p-10 shadow-[0_20px_50px_rgba(13,42,110,.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,.4)] max-w-xl mx-auto">
+            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[13px] font-medium text-slate-600 dark:text-slate-300 mb-2">Full Name</label>
